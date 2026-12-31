@@ -125,3 +125,47 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
   }
 }
 
+
+
+/* Anniversaire 1 an — TEAM RDM */
+.anniversaryRDM {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(1440px, calc(100% - 48px));
+  margin: 26px auto 0;
+  padding: 46px 24px;
+  border: 1px solid rgba(47,174,255,.7);
+  border-radius: 18px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(0,157,255,.24), transparent 58%),
+    linear-gradient(135deg, #061b31, #030914 70%);
+  box-shadow: 0 0 32px rgba(0,157,255,.16), inset 0 0 38px rgba(0,157,255,.07);
+}
+.anniversaryRDM::before, .anniversaryRDM::after {
+  content: "✦";
+  position: absolute;
+  color: #71d9ff;
+  font-size: 34px;
+  opacity: .7;
+  text-shadow: 0 0 18px #00aaff;
+  animation: anniversaryTwinkle 2.8s ease-in-out infinite alternate;
+}
+.anniversaryRDM::before { top: 24px; left: 7%; }
+.anniversaryRDM::after { right: 7%; bottom: 24px; animation-delay: 1.2s; }
+.anniversaryInner { position: relative; z-index: 1; max-width: 850px; margin: auto; }
+.anniversaryEyebrow { color: #65d8ff; font-weight: 900; letter-spacing: 3px; }
+.anniversaryRDM h2 { margin: 10px 0; color: #fff; font-size: clamp(30px, 5vw, 48px); text-shadow: 0 0 22px rgba(0,174,255,.65); }
+.anniversaryLead { color: #cceeff; font-size: 18px; }
+.anniversaryPoem { margin: 26px auto; padding: 22px; border-left: 3px solid #16baff; border-right: 3px solid #16baff; background: rgba(0,35,64,.38); border-radius: 12px; color: #f0f9ff; font-size: 17px; line-height: 1.85; }
+.anniversaryPoem p { margin: 0 0 16px; }
+.anniversaryPoem p:last-child { margin-bottom: 0; }
+.anniversaryThanks { color: #7de2ff; font-weight: 900; font-size: 18px; }
+.anniversaryMilestone { display: inline-block; margin-top: 12px; padding: 9px 16px; border: 1px solid #168dca; border-radius: 999px; color: #dff7ff; font-size: 12px; font-weight: 900; letter-spacing: 1.5px; background: rgba(0,119,190,.16); }
+@keyframes anniversaryTwinkle { from { transform: scale(.8) rotate(0deg); opacity: .35; } to { transform: scale(1.2) rotate(25deg); opacity: .9; } }
+@media (max-width: 760px) {
+  .anniversaryRDM { width: calc(100% - 28px); padding: 32px 16px; }
+  .anniversaryPoem { padding: 16px 10px; font-size: 15px; }
+  .anniversaryLead { font-size: 16px; }
+}

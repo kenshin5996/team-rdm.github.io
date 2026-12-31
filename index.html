@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TEAM RDM - Twitch</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="new-year.css" />
   <link rel="icon" href="assets/wolf-logo.png" />
 </head>
 <body>
@@ -36,28 +35,26 @@
     </div>
   </header>
 
-  <!-- Compte à rebours du Nouvel An TEAM RDM -->
-  <section id="rdmNewYear" class="rdmNewYear" aria-labelledby="rdmNewYearTitle">
-    <div class="newYearGlow" aria-hidden="true"></div>
-    <div class="newYearContent">
-      <p class="newYearEyebrow">🐺 LA MEUTE TEAM RDM</p>
-      <h2 id="rdmNewYearTitle">EN ROUTE VERS 2027</h2>
-      <p class="newYearIntro">Le compte à rebours est lancé… Préparez-vous à célébrer la nouvelle année avec la meute !</p>
-      <div class="newYearTimer" role="timer" aria-live="off">
-        <div><strong id="rdmDays">00</strong><span>JOURS</span></div>
-        <div><strong id="rdmHours">00</strong><span>HEURES</span></div>
-        <div><strong id="rdmMinutes">00</strong><span>MINUTES</span></div>
-        <div><strong id="rdmSeconds">00</strong><span>SECONDES</span></div>
+  <!-- Célébration de la première année du site TEAM RDM -->
+  <section id="anniversaireRDM" class="anniversaryRDM" aria-labelledby="anniversaryTitle">
+    <div class="anniversaryInner">
+      <p class="anniversaryEyebrow">🐺 LA MEUTE TEAM RDM</p>
+      <h2 id="anniversaryTitle">BONNE ANNÉE À TOUS !</h2>
+      <p class="anniversaryLead">Une nouvelle année commence… et une belle étape pour notre communauté !</p>
+      <div class="anniversaryPoem">
+        <p>Un an déjà que le site est en ligne,<br>
+        Un an de partage et de belles aventures.<br>
+        Grâce à vous, la meute grandit et brille,<br>
+        Et chaque visite écrit la suite de l’histoire.</p>
+        <p>Merci pour votre présence et votre soutien,<br>
+        Pour chaque moment partagé sur notre chemin.<br>
+        Que cette nouvelle année vous apporte joie et bonheur,<br>
+        Et que TEAM RDM continue de grandir tous ensemble, avec le cœur !</p>
       </div>
-      <div id="rdmNewYearFinal" class="newYearFinal" hidden>
-        <div class="newYearWolfFrame"><img src="assets/rdm-wolf-newyear.jpg" alt="Loup de la TEAM RDM sous la pleine lune"></div>
-        <h3>BONNE ANNÉE 2027 !</h3>
-        <p>La meute RDM vous souhaite une année remplie de santé, de bonheur et de réussite !</p>
-      </div>
-      <p id="rdmNewYearStatus" class="newYearStatus">Rendez-vous à minuit !</p>
+      <p class="anniversaryThanks">🎉 Merci à tous, et très belle année à toute la meute ! 🎉</p>
+      <span class="anniversaryMilestone">1 AN DE SITE — MERCI POUR VOTRE FIDÉLITÉ</span>
     </div>
   </section>
-  <canvas id="rdmFireworks" class="rdmFireworks" aria-hidden="true"></canvas>
 
   <main>
     <section id="live" class="panel livePanel">
@@ -143,7 +140,6 @@
   <script src="emailjs-config.js"></script>
   <script src="firebase-config.js"></script>
   <script src="script.js"></script>
-  <script src="new-year.js"></script>
   <script src="donation-config.js"></script>
   <script src="donation-widget.js"></script>
   <script src="rdm-music-addon.js"></script>
