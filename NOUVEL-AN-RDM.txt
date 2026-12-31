@@ -1,0 +1,8 @@
+AJOUT COMPTE À REBOURS TEAM RDM
+
+Le bloc du Nouvel An est intégré à index.html, juste sous la bannière.
+Le compte à rebours vise le 1er janvier 2027 à 00:00 (heure de France métropolitaine).
+À minuit, le visuel du premier loup apparaît lentement et des feux d’artifice animés sont lancés.
+
+Fichiers ajoutés : new-year.css, new-year.js et assets/rdm-wolf-newyear.jpg.
+Les autres pages et fonctionnalités du site sont conservées.
