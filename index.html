@@ -57,6 +57,26 @@
     </div>
   </section>
 
+
+  <!-- Livre d'or TEAM RDM : commentaires publics -->
+  <section id="livre-or" class="panel rdmGuestbook">
+    <div class="sectionTitle"><h2>💬 Le livre d’or de la TEAM RDM</h2></div>
+    <p class="sectionSub">Laissez un petit mot, un souvenir ou un message pour souhaiter la bonne année à la meute !</p>
+    <form id="rdmCommentForm" class="rdmCommentForm">
+      <label for="rdmCommentName">Votre pseudo</label>
+      <input id="rdmCommentName" name="name" maxlength="30" autocomplete="nickname" placeholder="Votre pseudo" required>
+      <label for="rdmCommentText">Votre commentaire</label>
+      <textarea id="rdmCommentText" name="comment" maxlength="500" rows="4" placeholder="Écrivez votre message ici..." required></textarea>
+      <div class="rdmCommentBottom">
+        <small>500 caractères maximum. Restez respectueux ❤️</small>
+        <button type="submit" id="rdmCommentSubmit">Envoyer mon commentaire</button>
+      </div>
+      <p id="rdmCommentStatus" class="rdmCommentStatus" role="status">Connexion au livre d’or…</p>
+    </form>
+    <div class="rdmCommentsHeading"><h3>Les messages de la communauté</h3><span id="rdmCommentCount">0 message</span></div>
+    <div id="rdmCommentsList" class="rdmCommentsList"><p class="rdmCommentsEmpty">Chargement des commentaires…</p></div>
+  </section>
+
   <main>
     <section id="live" class="panel livePanel">
       <div class="sectionTitle"><img src="assets/wolf-logo.png" alt=""><h2>🔴 Qui est en live ?</h2></div>

@@ -16,6 +16,60 @@ let onlineClips = [];
 let dbTools = null;
 let dbRef = null;
 let firebaseReady = false;
+
+let commentsUnsubscribe = null;
+function escapeCommentText(value) {
+  return String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function renderRdmComments(items) {
+  const list = $('rdmCommentsList'), count = $('rdmCommentCount');
+  if (!list || !count) return;
+  count.textContent = `${items.length} message${items.length > 1 ? 's' : ''}`;
+  if (!items.length) {
+    list.innerHTML = '<p class="rdmCommentsEmpty">Aucun commentaire pour le moment. Soyez le premier à écrire !</p>';
+    return;
+  }
+  list.innerHTML = items.map(item => {
+    const date = item.createdAt?.toDate ? item.createdAt.toDate() : null;
+    const dateText = date ? date.toLocaleString('fr-FR', {dateStyle:'short',timeStyle:'short'}) : 'À l’instant';
+    return `<article class="rdmCommentCard"><div class="rdmCommentMeta"><strong>${escapeCommentText(item.name)}</strong><time>${dateText}</time></div><p>${escapeCommentText(item.message).replace(/\n/g,'<br>')}</p></article>`;
+  }).join('');
+}
+function startRdmComments() {
+  if (!firebaseReady || !dbTools || !dbRef || commentsUnsubscribe) return;
+  const status = $('rdmCommentStatus');
+  if (status) status.textContent = 'Livre d’or connecté : vous pouvez publier votre message.';
+  const q = dbTools.query(dbTools.collection(dbRef,'comments'), dbTools.orderBy('createdAt','desc'), dbTools.limit(100));
+  commentsUnsubscribe = dbTools.onSnapshot(q, snap => renderRdmComments(snap.docs.map(doc => ({id:doc.id,...doc.data()}))), err => {
+    console.error('Commentaires:',err);
+    if (status) status.textContent = 'Impossible de charger les commentaires. Vérifiez les règles Firestore.';
+  });
+}
+function setupRdmCommentForm() {
+  const form = $('rdmCommentForm');
+  if (!form || form.dataset.ready) return;
+  form.dataset.ready = '1';
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const name = ($('rdmCommentName').value || '').trim().replace(/\s+/g,' ');
+    const message = ($('rdmCommentText').value || '').trim();
+    const status = $('rdmCommentStatus'), button = $('rdmCommentSubmit');
+    if (name.length < 2 || message.length < 3) { status.textContent = 'Ajoutez un pseudo (2 caractères minimum) et un message.'; return; }
+    if (!firebaseReady || !dbTools || !dbRef) { status.textContent = 'Le service de commentaires n’est pas encore connecté. Réessayez dans un instant.'; return; }
+    const lastSent = Number(localStorage.getItem('rdm_comment_last_sent') || 0);
+    if (Date.now() - lastSent < 30000) { status.textContent = 'Merci de patienter 30 secondes entre deux commentaires.'; return; }
+    button.disabled = true; button.textContent = 'Envoi…';
+    try {
+      await dbTools.addDoc(dbTools.collection(dbRef,'comments'), {name,message,createdAt:dbTools.serverTimestamp()});
+      localStorage.setItem('rdm_comment_last_sent',String(Date.now()));
+      form.reset(); status.textContent = 'Votre commentaire a bien été envoyé. Merci pour votre message !';
+    } catch (err) {
+      console.error('Envoi commentaire:',err);
+      status.textContent = 'Envoi impossible. Vérifiez les règles Firestore de la collection comments.';
+    } finally { button.disabled = false; button.textContent = 'Envoyer mon commentaire'; }
+  });
+}
+
 const sessionId = localStorage.getItem('rdm_session_id') || (Date.now() + '_' + Math.random().toString(36).slice(2));
 localStorage.setItem('rdm_session_id', sessionId);
 
@@ -197,7 +251,7 @@ async function initFirebase(){
     const appModule = await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js');
     const fs = await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js');
     const app = appModule.initializeApp(window.RDM_FIREBASE_CONFIG); const db = fs.getFirestore(app);
-    dbTools = fs; dbRef = db; firebaseReady = true;
+    dbTools = fs; dbRef = db; firebaseReady = true; startRdmComments();
     $('firebaseStatus').textContent='Connecté ✅'; $('statsStatus').textContent='Connecté ✅';
     fs.onSnapshot(fs.query(fs.collection(db,'clips'), fs.orderBy('createdAt','desc')), snap => {
       onlineClips=snap.docs.map(doc=>({id:doc.id,...doc.data()})).filter(c=>c.slug);
@@ -312,3 +366,5 @@ initFirebase();
   $('rdmApply').addEventListener('click',()=>{$('rdmAnswer').textContent='';$('rdmApplyForm').classList.toggle('rdmHidden')});
   $('rdmApplyForm').addEventListener('submit',async e=>{e.preventDefault();const pseudo=$('rdmPseudo').value.trim();const channel=$('rdmChannel').value.trim();const followers=$('rdmFollowers').value;const affiliation=$('rdmAffil').value;const games=$('rdmGames').value.trim();const motivation=$('rdmMotivation').value.trim();if(!/^https:\/\/(www\.)?twitch\.tv\/[A-Za-z0-9_]+\/?$/i.test(channel)){alert('Entre un lien valide : https://www.twitch.tv/tonpseudo');return}if(Number(followers)<100){$('rdmAnswer').textContent='Merci pour ton intérêt ! Il faut au moins 100 followers Twitch pour candidater.';return}if(affiliation!=='Oui'){$('rdmAnswer').textContent='Tu dois déjà être affilié Twitch pour candidater.';return}const params={to_email:'kenshin5996pro@gmail.com',pseudo_twitch:pseudo,channel_twitch:channel,followers_twitch:String(followers),affiliation_twitch:affiliation,jeux_joues:games,motivation:motivation,subject:'Candidature TEAM RDM - '+pseudo};const cfg=window.RDM_EMAILJS||{};if(!window.emailjs||!cfg.publicKey||cfg.publicKey==='REMPLACER_PAR_PUBLIC_KEY'||!cfg.serviceId||cfg.serviceId==='REMPLACER_PAR_SERVICE_ID'||!cfg.templateId||cfg.templateId==='REMPLACER_PAR_TEMPLATE_ID'){$('rdmAnswer').textContent='Le formulaire est prêt, mais l’envoi direct doit encore être configuré avec les identifiants EmailJS. En attendant, utilisez le bouton Gmail ci-dessous.';let a=$('rdmGmailFallback');if(!a){a=document.createElement('a');a.id='rdmGmailFallback';a.className='rdmBtn';a.target='_blank';a.rel='noopener noreferrer';a.textContent='📧 Ouvrir Gmail pour envoyer';$('rdmAnswer').appendChild(document.createElement('br'));$('rdmAnswer').appendChild(a)}const body='Candidature TEAM RDM\nPseudo Twitch : '+pseudo+'\nChaîne : '+channel+'\nFollowers : '+followers+'\nAffilié : '+affiliation+'\nJeux : '+games+'\nMotivation : '+motivation;a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('kenshin5996pro@gmail.com')+'&su='+encodeURIComponent(params.subject)+'&body='+encodeURIComponent(body);return}const btn=e.submitter; if(btn){btn.disabled=true;btn.textContent='Envoi en cours…'}try{await emailjs.send(cfg.serviceId,cfg.templateId,params,{publicKey:cfg.publicKey});$('rdmAnswer').textContent='✅ Candidature envoyée avec succès ! Merci pour ton intérêt pour la TEAM RDM.';e.target.reset()}catch(err){$('rdmAnswer').textContent='❌ L’envoi a échoué. Vérifie la configuration EmailJS ou réessaie plus tard.';console.error('EmailJS candidature error',err)}finally{if(btn){btn.disabled=false;btn.textContent='📩 Envoyer ma candidature'}}});
 })();
+
+setupRdmCommentForm();
