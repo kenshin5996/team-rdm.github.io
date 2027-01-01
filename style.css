@@ -127,45 +127,110 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 
 
 
-/* Anniversaire 1 an — TEAM RDM */
+
+/* Anniversaire 1 an — carte centrée, contour bleu néon et feux d'artifice */
 .anniversaryRDM {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  width: min(1440px, calc(100% - 48px));
-  margin: 26px auto 0;
-  padding: 46px 24px;
-  border: 1px solid rgba(47,174,255,.7);
-  border-radius: 18px;
+  width: min(920px, calc(100% - 36px));
+  margin: 34px auto 42px;
+  padding: clamp(30px, 5vw, 54px) clamp(18px, 4vw, 46px);
+  border: 2px solid #159dff;
+  border-radius: 24px;
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(0,157,255,.24), transparent 58%),
-    linear-gradient(135deg, #061b31, #030914 70%);
-  box-shadow: 0 0 32px rgba(0,157,255,.16), inset 0 0 38px rgba(0,157,255,.07);
+    radial-gradient(ellipse at 50% 0%, rgba(0, 153, 255, .22), transparent 62%),
+    linear-gradient(145deg, rgba(5, 25, 48, .98), rgba(2, 8, 20, .98));
+  box-shadow:
+    0 0 10px rgba(0, 162, 255, .9),
+    0 0 30px rgba(0, 132, 255, .48),
+    0 0 70px rgba(0, 102, 255, .2),
+    inset 0 0 34px rgba(0, 132, 255, .12);
+  animation: anniversaryGlow 3s ease-in-out infinite alternate;
 }
-.anniversaryRDM::before, .anniversaryRDM::after {
-  content: "✦";
+.anniversaryRDM::before {
+  content: "";
   position: absolute;
-  color: #71d9ff;
-  font-size: 34px;
-  opacity: .7;
-  text-shadow: 0 0 18px #00aaff;
-  animation: anniversaryTwinkle 2.8s ease-in-out infinite alternate;
+  inset: 8px;
+  border: 1px solid rgba(103, 210, 255, .42);
+  border-radius: 17px;
+  pointer-events: none;
+  z-index: 1;
 }
-.anniversaryRDM::before { top: 24px; left: 7%; }
-.anniversaryRDM::after { right: 7%; bottom: 24px; animation-delay: 1.2s; }
-.anniversaryInner { position: relative; z-index: 1; max-width: 850px; margin: auto; }
-.anniversaryEyebrow { color: #65d8ff; font-weight: 900; letter-spacing: 3px; }
-.anniversaryRDM h2 { margin: 10px 0; color: #fff; font-size: clamp(30px, 5vw, 48px); text-shadow: 0 0 22px rgba(0,174,255,.65); }
-.anniversaryLead { color: #cceeff; font-size: 18px; }
-.anniversaryPoem { margin: 26px auto; padding: 22px; border-left: 3px solid #16baff; border-right: 3px solid #16baff; background: rgba(0,35,64,.38); border-radius: 12px; color: #f0f9ff; font-size: 17px; line-height: 1.85; }
+.anniversaryFireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .9;
+}
+.anniversaryInner {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.anniversaryEyebrow {
+  color: #79dcff;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow: 0 0 14px rgba(0, 174, 255, .7);
+}
+.anniversaryRDM h2 {
+  margin: 12px 0;
+  color: #fff;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.12;
+  text-shadow: 0 0 10px #008cff, 0 0 28px rgba(0, 174, 255, .8);
+}
+.anniversaryLead {
+  color: #d3f1ff;
+  font-size: clamp(15px, 2vw, 18px);
+}
+.anniversaryPoem {
+  margin: 27px auto 22px;
+  padding: 22px 18px;
+  border: 1px solid rgba(49, 174, 255, .8);
+  border-radius: 16px;
+  background: rgba(1, 17, 36, .78);
+  box-shadow: 0 0 18px rgba(0, 145, 255, .2), inset 0 0 18px rgba(0, 145, 255, .08);
+  color: #f3faff;
+  font-size: 17px;
+  line-height: 1.85;
+}
 .anniversaryPoem p { margin: 0 0 16px; }
 .anniversaryPoem p:last-child { margin-bottom: 0; }
-.anniversaryThanks { color: #7de2ff; font-weight: 900; font-size: 18px; }
-.anniversaryMilestone { display: inline-block; margin-top: 12px; padding: 9px 16px; border: 1px solid #168dca; border-radius: 999px; color: #dff7ff; font-size: 12px; font-weight: 900; letter-spacing: 1.5px; background: rgba(0,119,190,.16); }
-@keyframes anniversaryTwinkle { from { transform: scale(.8) rotate(0deg); opacity: .35; } to { transform: scale(1.2) rotate(25deg); opacity: .9; } }
+.anniversaryThanks {
+  color: #8be5ff;
+  font-weight: 900;
+  font-size: 18px;
+  text-shadow: 0 0 12px rgba(0, 174, 255, .7);
+}
+.anniversaryMilestone {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 18px;
+  border: 1px solid #31baff;
+  border-radius: 999px;
+  color: #e7f8ff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  background: rgba(0, 119, 190, .2);
+  box-shadow: 0 0 15px rgba(0, 157, 255, .25);
+}
+@keyframes anniversaryGlow {
+  from { box-shadow: 0 0 8px rgba(0,162,255,.65), 0 0 24px rgba(0,132,255,.3), inset 0 0 30px rgba(0,132,255,.1); }
+  to { box-shadow: 0 0 15px rgba(0,190,255,.95), 0 0 42px rgba(0,132,255,.55), inset 0 0 42px rgba(0,132,255,.16); }
+}
 @media (max-width: 760px) {
-  .anniversaryRDM { width: calc(100% - 28px); padding: 32px 16px; }
-  .anniversaryPoem { padding: 16px 10px; font-size: 15px; }
+  .anniversaryRDM { width: calc(100% - 28px); padding: 32px 16px; margin: 24px auto 32px; }
+  .anniversaryPoem { padding: 17px 11px; font-size: 15px; }
   .anniversaryLead { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anniversaryRDM { animation: none; }
 }
