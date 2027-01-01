@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Le Livre de la Meute TEAM RDM : partagez vos souvenirs, vos vœux de bonne année et vos poèmes.">
+  <title>Le Livre de la Meute — TEAM RDM</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/wolf-logo.png">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="index.html#accueil"><img src="assets/wolf-logo.png" alt="Logo RDM"><span>RDM</span></a>
+    <button class="menuBtn" id="menuBtn" aria-label="Menu">☰</button>
+    <div class="links" id="navLinks">
+      <a href="index.html#accueil">Accueil</a>
+      <a href="index.html#live">Live</a>
+      <a href="index.html#equipe">Équipe</a>
+      <a href="index.html#chaine">Chaîne</a>
+      <a href="index.html#clips">Clips</a>
+      <a href="jeux.html">Jeux & Clan RDM</a>
+      <a href="resultats-cod.html">Résultats Call of Duty</a>
+      <a href="livre-de-la-meute.html" aria-current="page">📖 Livre de la Meute</a>
+      <a href="index.html#visiteurs">Visiteurs</a>
+      <a href="index.html#vocal">Vocal</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#soutenir">💜 Soutenir</a>
+    </div>
+  </nav>
+
+  <main class="rdmBookStandalone">
+    <section id="livre-or" class="panel rdmGuestbook">
+      <header class="rdmBookHeading">
+        <p class="rdmBookEyebrow">🐺 TEAM RDM — LA MEUTE</p>
+        <h2>Le Livre de la Meute RDM</h2>
+        <p>Chaque commentaire devient une nouvelle page de notre histoire.</p>
+      </header>
+      <p class="sectionSub">Laissez un souvenir, un encouragement, vos vœux de bonne année ou un poème à toute la meute.</p>
+
+      <div class="rdmBookSpread" aria-label="Livre ouvert de la Meute RDM">
+        <section class="rdmBookPage rdmBookLeftPage" aria-label="Écrire dans le livre">
+          <form id="rdmCommentForm" class="rdmCommentForm">
+            <h3>✒️ Laisser un mot à la meute</h3>
+            <label for="rdmCommentName">Votre pseudo</label>
+            <input id="rdmCommentName" name="name" maxlength="30" autocomplete="nickname" placeholder="Votre pseudo" required>
+            <label for="rdmCommentText">Votre commentaire</label>
+            <textarea id="rdmCommentText" name="comment" maxlength="500" rows="5" placeholder="Écrivez vos vœux, un poème ou un message à la Meute RDM…" required></textarea>
+            <div class="rdmCommentBottom">
+              <small>500 caractères maximum. Les vœux, souvenirs et poèmes sont les bienvenus ❤️</small>
+              <button type="submit" id="rdmCommentSubmit">🐾 Signer le livre</button>
+            </div>
+            <p id="rdmCommentStatus" class="rdmCommentStatus" role="status">Connexion au livre d’or…</p>
+          </form>
+        </section>
+
+        <section class="rdmBookPage rdmBookRightPage" aria-label="Messages de la communauté">
+          <div class="rdmBookPageHeading">
+            <h3>💬 Les mots de la meute</h3>
+            <span id="rdmCommentCount">0 message</span>
+          </div>
+          <div id="rdmCommentsList" class="rdmCommentsList">
+            <p class="rdmCommentsEmpty">🐺 Le livre attend son premier message…</p>
+          </div>
+          <p class="rdmBookSignature">La prochaine histoire de la meute sera écrite ici…</p>
+        </section>
+      </div>
+
+      <nav id="rdmBookNavigation" class="rdmBookNavigation" aria-label="Navigation du livre" hidden>
+        <button type="button" id="rdmBookPrev" disabled>← Page précédente</button>
+        <span id="rdmBookPageLabel">Double-page 1 sur 1</span>
+        <button type="button" id="rdmBookNext" disabled>Page suivante →</button>
+      </nav>
+    </section>
+  </main>
+
+  <footer>© 2027 TEAM RDM — Créateur : <b>kenshin5996</b></footer>
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+  <script src="rdm-music-addon.js"></script>
+  <link rel="stylesheet" href="assistant-vocal.css">
+  <script src="assistant-vocal.js" defer></script>
+</body>
+</html>

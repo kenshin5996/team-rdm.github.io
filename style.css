@@ -464,3 +464,13 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
   .rdmGuestbook .rdmBookLeftPage { padding-top: 8%; }
   .rdmGuestbook .rdmBookRightPage { padding-top: 8%; }
 }
+
+
+/* Page dédiée au Livre de la Meute */
+.rdmBookStandalone { width: min(1240px, 96%); margin: 34px auto 50px; }
+.rdmBookStandalone .rdmGuestbook { margin: 0 auto; }
+.rdmBookStandalone .rdmBookSpread { min-height: 560px; }
+@media (max-width: 700px) {
+  .rdmBookStandalone { width: 100%; margin: 18px auto 35px; }
+  .rdmBookStandalone .rdmBookSpread { min-height: 0; }
+}
