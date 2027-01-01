@@ -10,6 +10,7 @@
   let unsubscribe = null;
   let items = [];
   let pageIndex = 0;
+  const messagesPerPage = 3;
 
   function safeText(value) {
     return String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -22,16 +23,19 @@
     if (typeof value === 'number') return new Date(value);
     return null;
   }
+  function totalPages() {
+    return Math.max(1, Math.ceil(items.length / messagesPerPage));
+  }
   function updateNavigation() {
     if (!nav) return;
     const prev = $('rdmBookPrev');
     const next = $('rdmBookNext');
     const label = $('rdmBookPageLabel');
-    nav.hidden = items.length <= 1;
+    const pages = totalPages();
+    nav.hidden = pages <= 1;
     if (prev) prev.disabled = pageIndex <= 0;
-    if (next) next.disabled = pageIndex >= items.length - 1;
-    if (label) label.textContent = `Double-page ${Math.min(pageIndex + 1, Math.max(items.length, 1))} sur ${Math.max(items.length, 1)}`;
-    list?.querySelectorAll('.rdmCommentCard').forEach((card, i) => { card.hidden = i !== pageIndex; });
+    if (next) next.disabled = pageIndex >= pages - 1;
+    if (label) label.textContent = `Double-page ${Math.min(pageIndex + 1, pages)} sur ${pages}`;
   }
   function render() {
     if (!list || !count) return;
@@ -42,23 +46,26 @@
       updateNavigation();
       return;
     }
-    list.innerHTML = items.map((item, index) => {
+    const pages = totalPages();
+    pageIndex = Math.min(pageIndex, pages - 1);
+    const firstItem = pageIndex * messagesPerPage;
+    const visibleItems = items.slice(firstItem, firstItem + messagesPerPage);
+    list.innerHTML = visibleItems.map((item, offset) => {
+      const index = firstItem + offset;
       const date = dateValue(item.createdAt);
       const dateText = date && !Number.isNaN(date.getTime())
         ? date.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })
         : 'Message de la meute';
-      return `<article class="rdmCommentCard" ${index ? 'hidden' : ''}>
+      return `<article class="rdmCommentCard">
         <div class="rdmCommentMeta"><strong>${safeText(item.name || 'Membre de la meute')}</strong><time>${dateText}</time></div>
-        <div class="rdmCommentRule" aria-hidden="true"></div>
         <p>${safeText(item.message || '').replace(/\n/g, '<br>')}</p>
         <span class="rdmCommentPageMark">🐾 TEAM RDM · ${index + 1}</span>
       </article>`;
     }).join('');
-    pageIndex = Math.min(pageIndex, items.length - 1);
     updateNavigation();
   }
   $('rdmBookPrev')?.addEventListener('click', () => { pageIndex = Math.max(0, pageIndex - 1); updateNavigation(); });
-  $('rdmBookNext')?.addEventListener('click', () => { pageIndex = Math.min(items.length - 1, pageIndex + 1); updateNavigation(); });
+  $('rdmBookNext')?.addEventListener('click', () => { pageIndex = Math.min(totalPages() - 1, pageIndex + 1); updateNavigation(); });
 
   const menuButton = $('menuBtn');
   const menuLinks = $('navLinks');

@@ -482,3 +482,74 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 @keyframes rdmWolfPass{0%{left:-38vw;opacity:0;transform:translateX(0) scale(.72) rotate(-8deg)}15%{opacity:.9}48%{opacity:.82;transform:translateX(0) scale(1) rotate(0)}85%{opacity:.75}100%{left:110vw;opacity:0;transform:translateX(0) scale(.82) rotate(7deg)}}
 @media(max-width:700px){#rdm-wolf-apparition{width:190px;bottom:12vh}}
 @media(prefers-reduced-motion:reduce){#rdm-sky-effects{display:none}#rdm-wolf-apparition{display:none!important}}
+
+
+/* Livre de la Meute : plusieurs messages visibles sur chaque double-page */
+.rdmGuestbook .rdmCommentsList{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  align-content:stretch;
+  gap:10px;
+  flex:1 1 auto;
+  min-height:0;
+  margin:0;
+  padding:2px 5px 4px 0;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#a27b45 transparent;
+}
+.rdmGuestbook .rdmCommentCard{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  width:100%;
+  height:auto;
+  min-height:0;
+  padding:10px 12px;
+  border:1px solid rgba(133,94,43,.35);
+  border-left:4px solid #1979ae;
+  border-radius:9px;
+  background:linear-gradient(135deg,rgba(255,247,224,.78),rgba(239,215,171,.72));
+  box-shadow:0 3px 8px rgba(83,55,22,.12);
+  overflow:auto;
+}
+.rdmGuestbook .rdmCommentMeta{
+  align-items:center;
+  gap:5px 10px;
+  padding-bottom:5px;
+  border-bottom:1px solid rgba(112,82,42,.22);
+}
+.rdmGuestbook .rdmCommentMeta strong{
+  font-size:clamp(.85rem,1.15vw,1.12rem);
+}
+.rdmGuestbook .rdmCommentMeta time{
+  font-size:clamp(.58rem,.7vw,.7rem);
+}
+.rdmGuestbook .rdmCommentCard p{
+  margin:6px 0;
+  font-size:clamp(.75rem,.9vw,.9rem);
+  line-height:1.4;
+  font-weight:500;
+}
+.rdmGuestbook .rdmCommentPageMark{
+  margin-top:auto;
+  padding-top:3px;
+  font-size:.62rem;
+}
+.rdmGuestbook .rdmCommentsEmpty{
+  grid-row:1 / -1;
+  align-self:center;
+}
+@media(max-width:760px){
+  .rdmGuestbook .rdmCommentsList{
+    grid-template-rows:none;
+    grid-auto-rows:minmax(90px,auto);
+    max-height:430px;
+    overflow-y:auto;
+  }
+  .rdmGuestbook .rdmCommentCard{
+    min-height:90px;
+    padding:10px;
+  }
+}
