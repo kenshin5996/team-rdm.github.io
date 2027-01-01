@@ -4,9 +4,7 @@
   const style = document.createElement('style');
   style.textContent = `
     #rdmMusicWidget{position:fixed;left:16px;bottom:16px;z-index:99999;width:230px;box-sizing:border-box;padding:12px 13px;background:linear-gradient(145deg,#061426f5,#10072af5);border:1px solid #00c8ff;border-radius:14px;box-shadow:0 0 18px #00c8ff35;color:#edfaff;font:13px Arial,sans-serif}
-    #rdmMusicWidget .rdm-m-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-    #rdmMusicWidget .rdm-m-title{font-weight:800;color:#59dcff;margin:0}
-    #rdmMusicWidget .rdm-m-close{padding:2px 7px;font-size:19px;line-height:1;background:transparent;border:0;border-radius:6px;color:#fff}
+    #rdmMusicWidget .rdm-m-title{font-weight:800;color:#59dcff;margin-bottom:8px}
     #rdmMusicWidget .rdm-m-row{display:flex;gap:7px;align-items:center}
     #rdmMusicWidget button{cursor:pointer;color:white;background:linear-gradient(100deg,#40108a,#075eae);border:1px solid #287cff;border-radius:8px;padding:7px 10px;font-weight:700}
     #rdmMusicWidget button:focus-visible,#rdmMusicWidget input:focus-visible{outline:2px solid white;outline-offset:2px}
@@ -17,14 +15,13 @@
   document.head.appendChild(style);
   const panel = document.createElement('section');
   panel.id='rdmMusicWidget';
-  panel.innerHTML = `<div class="rdm-m-header"><div class="rdm-m-title">♫ Ambiance TEAM RDM</div><button type="button" class="rdm-m-close" id="rdmMusicClose" aria-label="Fermer le lecteur de musique" title="Fermer">×</button></div><div class="rdm-m-row"><button type="button" id="rdmMusicToggle">▶ Lecture</button><button type="button" id="rdmMusicMute" aria-pressed="false">🔊 Son</button></div><label style="display:block;font-size:11px;margin-top:8px" for="rdmMusicVolume">Volume</label><input id="rdmMusicVolume" type="range" min="0" max="0.25" step="0.01" value="0.08"><div class="rdm-m-status" id="rdmMusicStatus">Clique sur Lecture pour démarrer la musique.</div>`;
+  panel.innerHTML = `<div class="rdm-m-title">♫ Ambiance TEAM RDM</div><div class="rdm-m-row"><button type="button" id="rdmMusicToggle">▶ Lecture</button><button type="button" id="rdmMusicMute" aria-pressed="false">🔊 Son</button></div><label style="display:block;font-size:11px;margin-top:8px" for="rdmMusicVolume">Volume</label><input id="rdmMusicVolume" type="range" min="0" max="0.25" step="0.01" value="0.08"><div class="rdm-m-status" id="rdmMusicStatus">Clique sur Lecture pour démarrer la musique.</div>`;
   document.body.appendChild(panel);
   const audio = new Audio(new URL('assets/rdm-ambiance.mp3', document.baseURI).href);
   audio.loop=true; audio.volume=0.08; audio.preload='none';
   const toggle=panel.querySelector('#rdmMusicToggle'), mute=panel.querySelector('#rdmMusicMute'), volume=panel.querySelector('#rdmMusicVolume'), status=panel.querySelector('#rdmMusicStatus');
   let stoppedForLive=false;
-  function stop(reason){ audio.pause(); toggle.textContent='▶ Lecture'; if(reason) status.textContent=reason; }
-  panel.querySelector('#rdmMusicClose').addEventListener('click',()=>{ stop('Lecteur fermé.'); panel.remove(); });
+  function stop(reason){ audio.pause(); toggle.textContent='▶ Lecture'; status.textContent=reason; }
   toggle.addEventListener('click', async()=>{ if(!audio.paused){stop('Musique en pause.');return;} try { await audio.play(); toggle.textContent='⏸ Pause'; status.textContent='Musique d’ambiance en cours.'; stoppedForLive=false; } catch(e){status.textContent='Lecture impossible : vérifie que assets/rdm-ambiance.mp3 est bien publié.';} });
   mute.addEventListener('click',()=>{audio.muted=!audio.muted;mute.textContent=audio.muted?'🔇 Muet':'🔊 Son';mute.setAttribute('aria-pressed',String(audio.muted));});
   volume.addEventListener('input',()=>{audio.volume=Number(volume.value); if(audio.volume>0 && audio.muted){audio.muted=false;mute.textContent='🔊 Son';mute.setAttribute('aria-pressed','false');}});
