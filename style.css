@@ -329,22 +329,30 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 }
 .rdmGuestbook .rdmCommentsHeading{max-width:920px; margin:28px auto 0; padding-bottom:10px; border-bottom:1px solid rgba(117,184,241,.3)}
 .rdmGuestbook .rdmCommentsHeading h3{color:#eaf5ff}
-.rdmGuestbook .rdmCommentsList{max-width:920px; margin:16px auto 0; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
-.rdmGuestbook .rdmCommentCard{
-  position:relative; min-width:0; padding:18px 18px 18px 22px;
-  border:1px solid rgba(119,185,242,.5); border-left:4px solid #299cf0; border-radius:12px;
-  background:linear-gradient(135deg,rgba(12,54,96,.96),rgba(5,25,52,.98));
-  box-shadow:0 7px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)
-}
-.rdmGuestbook .rdmCommentCard:after{
-  content:"🐺"; position:absolute; right:13px; bottom:8px; opacity:.12; font-size:28px; pointer-events:none
-}
-.rdmGuestbook .rdmCommentMeta strong{color:#9bd8ff; font-size:1.04rem}
-.rdmGuestbook .rdmCommentMeta time{color:#9bbbd8}
-.rdmGuestbook .rdmCommentCard p{color:#edf6ff; padding-right:22px}
-.rdmGuestbook .rdmCommentsEmpty{color:#c4ddf7}
+
+/* Livre d'or : chaque commentaire devient une page entière du livre */
+.rdmGuestbook .rdmCommentsHeading{max-width:980px;margin:32px auto 0;padding:14px 18px;border:1px solid #247ec0;border-radius:12px;background:linear-gradient(110deg,#061a35,#0b315d);box-shadow:0 8px 24px #0008}
+.rdmGuestbook .rdmCommentsHeading h3{color:#eaf5ff;margin:0}
+.rdmGuestbook .rdmCommentsHeading span{color:#8edaff}
+.rdmGuestbook .rdmCommentsList{display:grid;grid-template-columns:1fr;gap:22px;max-width:980px;margin:22px auto 0;padding:22px;border:8px ridge #174d85;border-radius:22px;background:radial-gradient(ellipse at center,#153c67,#06152b 72%);box-shadow:0 18px 38px #0009,inset 0 0 28px #0009}
+.rdmGuestbook .rdmCommentCard{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:230px;box-sizing:border-box;padding:32px clamp(22px,5vw,62px);overflow:hidden;border:5px double #8a6c3e;border-radius:5px 16px 16px 5px;background:linear-gradient(90deg,#c7ae7d 0,#f5e7c4 5%,#f2e4c2 94%,#b99b68 100%);box-shadow:0 8px 18px #0008,inset 0 0 30px #9d7c4a55;color:#302313}
+.rdmGuestbook .rdmCommentCard:before{content:"";position:absolute;inset:10px;border:1px solid #9b8156;pointer-events:none}
+.rdmGuestbook .rdmCommentPageTop{display:flex;align-items:center;gap:18px;position:relative;z-index:1}
+.rdmGuestbook .rdmCommentWolf{display:grid;place-items:center;flex:none;width:62px;height:62px;border:3px solid #168fe0;border-radius:50%;background:radial-gradient(circle at 30% 20%,#174b80,#031329 72%);box-shadow:0 0 13px #168fe099;color:#d9f3ff;font-size:30px}
+.rdmGuestbook .rdmCommentMeta{display:flex;flex:1;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rdmGuestbook .rdmCommentMeta strong{color:#073f83;font-family:Georgia,serif;font-size:clamp(1.35rem,3vw,2rem);font-style:italic}
+.rdmGuestbook .rdmCommentMeta time{color:#705a39;font-size:.82rem}
+.rdmGuestbook .rdmCommentRule{height:2px;margin:18px 0;background:linear-gradient(90deg,transparent,#9a7946 10%,#9a7946 90%,transparent)}
+.rdmGuestbook .rdmCommentCard p{position:relative;z-index:1;margin:0;color:#332617;font-family:Georgia,serif;font-size:clamp(1.05rem,2vw,1.35rem);font-style:italic;line-height:1.75;overflow-wrap:anywhere;white-space:normal}
+.rdmGuestbook .rdmCommentPageMark{align-self:flex-end;margin-top:22px;color:#174f8b;font-family:Georgia,serif;font-size:.78rem;font-weight:900;letter-spacing:2px}
+.rdmGuestbook .rdmCommentsEmpty{padding:42px 18px;color:#e5f4ff;text-align:center}
+@media(max-width:600px){.rdmGuestbook .rdmCommentsList{padding:10px;gap:13px;border-width:5px}.rdmGuestbook .rdmCommentCard{min-height:200px;padding:26px 20px}.rdmGuestbook .rdmCommentWolf{width:46px;height:46px;font-size:23px}.rdmGuestbook .rdmCommentPageTop{gap:12px}}
 @media(max-width:650px){
  .rdmBookHeading{gap:12px}
  .rdmBookHeading img{width:82px}
  .rdmGuestbook .rdmCommentsList{grid-template-columns:1fr}
 }
+
+/* Livre d’or : aucun avatar ni bouton de retrait sur les pages de commentaires */
+.rdmGuestbook .rdmCommentPageTop{gap:0}
+.rdmGuestbook .rdmCommentWolf{display:none!important}

@@ -32,7 +32,12 @@ function renderRdmComments(items) {
   list.innerHTML = items.map(item => {
     const date = item.createdAt?.toDate ? item.createdAt.toDate() : null;
     const dateText = date ? date.toLocaleString('fr-FR', {dateStyle:'short',timeStyle:'short'}) : 'À l’instant';
-    return `<article class="rdmCommentCard"><div class="rdmCommentMeta"><strong>${escapeCommentText(item.name)}</strong><time>${dateText}</time></div><p>${escapeCommentText(item.message).replace(/\n/g,'<br>')}</p></article>`;
+    return `<article class="rdmCommentCard">
+      <div class="rdmCommentPageTop"><div class="rdmCommentMeta"><strong>${escapeCommentText(item.name)}</strong><time>${dateText}</time></div></div>
+      <div class="rdmCommentRule" aria-hidden="true"></div>
+      <p>${escapeCommentText(item.message).replace(/\n/g,'<br>')}</p>
+      <span class="rdmCommentPageMark" aria-hidden="true">🐾 TEAM RDM</span>
+    </article>`;
   }).join('');
 }
 function startRdmComments() {
