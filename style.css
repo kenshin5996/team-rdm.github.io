@@ -553,3 +553,56 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
     padding:10px;
   }
 }
+
+
+/* Ajustements visuels demandés — uniquement sur la page Livre de la Meute */
+.rdmBookStandalone{
+  width:min(1080px,94%);
+  margin:24px auto 38px;
+}
+.rdmBookStandalone .rdmGuestbook{
+  max-width:none;
+  padding:24px 24px 20px;
+  background:#061426 !important;
+  background-color:#061426 !important;
+  border:1px solid rgba(39,155,220,.72);
+  border-radius:16px;
+  box-shadow:0 12px 34px rgba(0,0,0,.42),0 0 22px rgba(0,145,255,.12);
+}
+.rdmBookStandalone .rdmBookHeading{
+  max-width:820px;
+  margin:0 auto 8px;
+  padding:12px 18px;
+  border:1px solid rgba(53,155,218,.35);
+  border-radius:12px;
+  background:#081a30;
+  text-align:center;
+}
+.rdmBookStandalone .rdmBookHeading h2{
+  font-size:clamp(1.45rem,2.6vw,2.05rem);
+}
+.rdmBookStandalone .rdmGuestbook>.sectionSub{
+  margin:8px auto 14px;
+  color:#d5e8f7;
+}
+.rdmBookStandalone .rdmBookSpread{
+  width:min(100%,1000px);
+  margin:0 auto;
+  aspect-ratio:1.68/1;
+  min-height:440px;
+  max-height:560px;
+}
+.rdmBookStandalone .rdmBookPage{
+  min-height:0;
+}
+@media(max-width:760px){
+  .rdmBookStandalone{width:96%;margin:16px auto 28px}
+  .rdmBookStandalone .rdmGuestbook{padding:14px 10px!important}
+  .rdmBookStandalone .rdmBookHeading{padding:10px 8px}
+  .rdmBookStandalone .rdmBookSpread{
+    width:100%;
+    max-height:none;
+    aspect-ratio:auto;
+    min-height:0;
+  }
+}
