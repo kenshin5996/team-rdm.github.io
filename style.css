@@ -458,3 +458,9 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
  .rdmGuestbook .rdmBookRightPage{background-position:right center}
  .rdmGuestbook .rdmCommentForm textarea{min-height:100px}
 }
+
+/* Correction : remonter le contenu des deux pages du Livre de la Meute */
+@media (min-width: 761px) {
+  .rdmGuestbook .rdmBookLeftPage { padding-top: 8%; }
+  .rdmGuestbook .rdmBookRightPage { padding-top: 8%; }
+}
