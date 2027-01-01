@@ -39,7 +39,7 @@
   function frame(time) {
     ctx.clearRect(0, 0, width, height);
     if (time - lastBurst > 850) {
-      burst(width * (.16 + Math.random() * .68), height * (.15 + Math.random() * .48));
+      burst(width * (.16 + Math.random() * .68), height * (.28 + Math.random() * .62));
       lastBurst = time;
     }
     particles = particles.filter(p => p.life > 0);

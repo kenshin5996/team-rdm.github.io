@@ -258,3 +258,35 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 .rdmCommentCard p { margin:9px 0 0; color:#edf7ff; line-height:1.6; overflow-wrap:anywhere; }
 .rdmCommentsEmpty { color:#a9c5d9; text-align:center; padding:20px; }
 @media(max-width:600px) { .rdmCommentForm { padding:14px; } .rdmCommentBottom button { width:100%; } }
+
+
+/* Bouton commentaire dans le message de bonne année */
+.anniversaryCommentButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 22px auto 4px;
+  padding: 14px 22px;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #8be4ff;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(110deg, #006dbb, #07336f 58%, #075c9b);
+  box-shadow: 0 0 12px rgba(0,174,255,.7), 0 0 28px rgba(0,119,255,.35);
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: .5px;
+  text-decoration: none;
+  text-align: center;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.anniversaryCommentButton:hover,
+.anniversaryCommentButton:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.16);
+  box-shadow: 0 0 18px rgba(0,200,255,.95), 0 0 38px rgba(0,119,255,.5);
+  outline: none;
+}
+#livre-or { scroll-margin-top: 28px; }
