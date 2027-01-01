@@ -26,19 +26,24 @@ function renderRdmComments(items) {
   if (!list || !count) return;
   count.textContent = `${items.length} message${items.length > 1 ? 's' : ''}`;
   if (!items.length) {
-    list.innerHTML = '<p class="rdmCommentsEmpty">Aucun commentaire pour le moment. Soyez le premier à écrire !</p>';
+    list.innerHTML = '<div class="rdmBookSpread rdmBookEmptySpread"><div class="rdmBookPage"><p class="rdmCommentsEmpty">🐺 Le livre est encore vierge.<br>Écrivez le premier message de la meute !</p></div><div class="rdmBookPage"><p class="rdmCommentsEmpty">Cette page attend votre histoire…</p></div></div>';
     return;
   }
-  list.innerHTML = items.map(item => {
+  const pages = items.map((item, index) => {
     const date = item.createdAt?.toDate ? item.createdAt.toDate() : null;
     const dateText = date ? date.toLocaleString('fr-FR', {dateStyle:'short',timeStyle:'short'}) : 'À l’instant';
     return `<article class="rdmCommentCard">
-      <div class="rdmCommentPageTop"><div class="rdmCommentMeta"><strong>${escapeCommentText(item.name)}</strong><time>${dateText}</time></div></div>
+      <div class="rdmCommentMeta"><strong>${escapeCommentText(item.name)}</strong><time>${dateText}</time></div>
       <div class="rdmCommentRule" aria-hidden="true"></div>
       <p>${escapeCommentText(item.message).replace(/\n/g,'<br>')}</p>
-      <span class="rdmCommentPageMark" aria-hidden="true">🐾 TEAM RDM</span>
+      <span class="rdmCommentPageMark">🐾 TEAM RDM · ${index + 1}</span>
     </article>`;
-  }).join('');
+  });
+  const spreads = [];
+  for (let i = 0; i < pages.length; i += 2) {
+    spreads.push(`<div class="rdmBookSpread"><div class="rdmBookPage">${pages[i]}</div><div class="rdmBookPage">${pages[i + 1] || '<p class="rdmCommentsEmpty">La prochaine histoire de la meute sera écrite ici…</p>'}</div></div>`);
+  }
+  list.innerHTML = spreads.join('');
 }
 function startRdmComments() {
   if (!firebaseReady || !dbTools || !dbRef || commentsUnsubscribe) return;
