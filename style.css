@@ -364,7 +364,7 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 .rdmBookHeading h2{color:#d8eaff;text-shadow:0 0 16px #168cff}
 .rdmGuestbook .rdmCommentsHeading{max-width:1000px;margin:28px auto 10px;padding:8px 4px;border:0;background:transparent;box-shadow:none}
 .rdmGuestbook .rdmCommentsList{display:grid;gap:26px;max-width:1200px;margin:18px auto 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
-.rdmGuestbook .rdmBookSpread{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;aspect-ratio:3/2;min-height:0;padding:0;box-sizing:border-box;background-image:url('assets/rdm-open-book-bg.png');background-size:100% 100%;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 14px 22px rgba(0,0,0,.42))}
+.rdmGuestbook .rdmBookSpread{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;aspect-ratio:3/2;min-height:0;padding:0;box-sizing:border-box;background-color:#d9bd87;background-image:url('./assets/rdm-open-book-bg.png');background-size:100% 100%;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 14px 22px rgba(0,0,0,.42))}
 .rdmGuestbook .rdmBookPage{position:relative;min-width:0;min-height:0;box-sizing:border-box;padding:15.5% 10.5% 10% 11%;display:flex;align-items:flex-start;overflow:hidden}
 .rdmGuestbook .rdmBookPage:nth-child(2){padding-left:10%;padding-right:11.5%}
 .rdmGuestbook .rdmCommentCard{position:relative;display:flex;flex-direction:column;justify-content:flex-start;width:100%;min-height:0;height:100%;box-sizing:border-box;padding:2.5% 1.5%;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none;color:#332617}
@@ -387,3 +387,11 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
  .rdmGuestbook .rdmCommentCard p{font-size:clamp(.48rem,1.9vw,.72rem);line-height:1.35;margin-top:5px}
  .rdmGuestbook .rdmCommentPageMark{font-size:.42rem;padding-top:3px}
 }
+
+
+/* Navigation réelle entre les doubles pages du Livre de la Meute */
+.rdmBookSpread[hidden], .rdmBookNavigation[hidden] { display:none !important; }
+.rdmBookNavigation { display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap; margin:18px auto 4px; }
+.rdmBookNavigation button { border:1px solid #65caff; border-radius:9px; padding:11px 18px; color:#f5fbff; background:linear-gradient(110deg,#075b9c,#123a78); font-weight:800; cursor:pointer; box-shadow:0 0 14px #008dff44; }
+.rdmBookNavigation button:disabled { opacity:.38; cursor:not-allowed; box-shadow:none; }
+.rdmBookNavigation span { color:#b9dfff; font-weight:800; min-width:130px; text-align:center; }

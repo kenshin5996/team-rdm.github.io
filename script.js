@@ -18,17 +18,40 @@ let dbRef = null;
 let firebaseReady = false;
 
 let commentsUnsubscribe = null;
+let rdmBookSpreadIndex = 0;
+let rdmBookSpreadCount = 1;
 function escapeCommentText(value) {
   return String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function updateRdmBookNavigation() {
+  const nav = $('rdmBookNavigation');
+  const prev = $('rdmBookPrev');
+  const next = $('rdmBookNext');
+  const label = $('rdmBookPageLabel');
+  if (!nav || !prev || !next || !label) return;
+  nav.hidden = rdmBookSpreadCount <= 1;
+  prev.disabled = rdmBookSpreadIndex <= 0;
+  next.disabled = rdmBookSpreadIndex >= rdmBookSpreadCount - 1;
+  label.textContent = `Double-page ${rdmBookSpreadIndex + 1} sur ${rdmBookSpreadCount}`;
+  document.querySelectorAll('#rdmCommentsList .rdmBookSpread').forEach((spread, index) => {
+    spread.hidden = index !== rdmBookSpreadIndex;
+  });
+}
+function setupRdmBookNavigation() {
+  const prev = $('rdmBookPrev'), next = $('rdmBookNext');
+  if (prev && !prev.dataset.ready) {
+    prev.dataset.ready = '1';
+    prev.addEventListener('click', () => { rdmBookSpreadIndex = Math.max(0, rdmBookSpreadIndex - 1); updateRdmBookNavigation(); });
+  }
+  if (next && !next.dataset.ready) {
+    next.dataset.ready = '1';
+    next.addEventListener('click', () => { rdmBookSpreadIndex = Math.min(rdmBookSpreadCount - 1, rdmBookSpreadIndex + 1); updateRdmBookNavigation(); });
+  }
 }
 function renderRdmComments(items) {
   const list = $('rdmCommentsList'), count = $('rdmCommentCount');
   if (!list || !count) return;
   count.textContent = `${items.length} message${items.length > 1 ? 's' : ''}`;
-  if (!items.length) {
-    list.innerHTML = '<div class="rdmBookSpread rdmBookEmptySpread"><div class="rdmBookPage"><p class="rdmCommentsEmpty">🐺 Le livre est encore vierge.<br>Écrivez le premier message de la meute !</p></div><div class="rdmBookPage"><p class="rdmCommentsEmpty">Cette page attend votre histoire…</p></div></div>';
-    return;
-  }
   const pages = items.map((item, index) => {
     const date = item.createdAt?.toDate ? item.createdAt.toDate() : null;
     const dateText = date ? date.toLocaleString('fr-FR', {dateStyle:'short',timeStyle:'short'}) : 'À l’instant';
@@ -40,10 +63,18 @@ function renderRdmComments(items) {
     </article>`;
   });
   const spreads = [];
-  for (let i = 0; i < pages.length; i += 2) {
-    spreads.push(`<div class="rdmBookSpread"><div class="rdmBookPage">${pages[i]}</div><div class="rdmBookPage">${pages[i + 1] || '<p class="rdmCommentsEmpty">La prochaine histoire de la meute sera écrite ici…</p>'}</div></div>`);
+  if (!pages.length) {
+    spreads.push(`<div class="rdmBookSpread rdmBookEmptySpread"><div class="rdmBookPage"><p class="rdmCommentsEmpty">🐺 Le livre est encore vierge.<br>Écrivez le premier message de la meute !</p></div><div class="rdmBookPage"><p class="rdmCommentsEmpty">Cette page attend votre histoire…</p></div></div>`);
+  } else {
+    for (let i = 0; i < pages.length; i += 2) {
+      spreads.push(`<div class="rdmBookSpread"><div class="rdmBookPage">${pages[i]}</div><div class="rdmBookPage">${pages[i + 1] || '<p class="rdmCommentsEmpty">La prochaine histoire de la meute sera écrite ici…</p>'}</div></div>`);
+    }
   }
   list.innerHTML = spreads.join('');
+  rdmBookSpreadCount = spreads.length;
+  rdmBookSpreadIndex = 0;
+  setupRdmBookNavigation();
+  updateRdmBookNavigation();
 }
 function startRdmComments() {
   if (!firebaseReady || !dbTools || !dbRef || commentsUnsubscribe) return;

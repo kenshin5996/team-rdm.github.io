@@ -1,17 +1,17 @@
-LIVRE D'OR TEAM RDM — FONCTIONNEMENT
+LIVRE DE LA MEUTE TEAM RDM — VERSION CORRIGÉE
 
-- Les commentaires ne sont pas écrits en dur dans le site.
-- Un visiteur saisit son pseudo et son message dans le formulaire.
-- À l'envoi, le message est enregistré dans Firebase Firestore, collection "comments".
-- Le livre se met à jour automatiquement pour tous les visiteurs grâce à l'écoute en temps réel.
-- Chaque commentaire est rendu comme une page parchemin dans le carnet bleu TEAM RDM.
-- Si aucun commentaire n'est enregistré, le livre affiche un message invitant le premier visiteur à écrire.
+- Le fond du vrai livre ouvert est fourni dans assets/rdm-open-book-bg.png.
+- Les commentaires Firestore sont affichés sur les pages du livre.
+- Deux commentaires maximum sont affichés par double-page.
+- Les boutons Page précédente / Page suivante permettent de tourner les pages.
+- Le formulaire continue d'enregistrer les messages dans Firestore, collection comments.
 
-IMPORTANT — ANCIENS MESSAGES
-Les anciens messages qui apparaissent encore peuvent déjà être enregistrés dans Firebase.
-Ils ne sont pas des exemples codés dans le site. Pour repartir de zéro, ouvrez Firebase Console
-> projet team-rdm-site > Firestore Database > collection comments, puis supprimez uniquement
-les anciens documents de démonstration. Ne supprimez pas les autres collections.
-Les nouveaux messages des visiteurs seront ensuite enregistrés normalement.
+PUBLICATION
+1. Décompressez l'archive et envoyez TOUT son contenu à la racine du dépôt GitHub Pages.
+2. Vérifiez que le fichier assets/rdm-open-book-bg.png est bien publié à cette adresse :
+   https://kenshin5996.github.io/team-rdm.github.io/assets/rdm-open-book-bg.png
+3. Vérifiez que index.html, style.css, script.js et le dossier assets sont tous à jour.
+4. Faites Ctrl+Shift+R pour vider le cache.
+5. Si les commentaires ne se chargent pas, vérifiez les règles Firestore dans firestore-rules.txt.
 
-Le site doit être publié avec firebase-config.js et les règles Firestore du fichier firestore-rules.txt.
+Important : la configuration Firebase existante est conservée. Ne remplacez pas firebase-config.js par un fichier vide.
