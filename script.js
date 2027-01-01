@@ -238,10 +238,22 @@ function renderClipCard(clip){
       <div><h3>${clean(clip.title)}</h3><p>${clean(clip.streamer)}</p></div>
     </div>
     <iframe src="${clipEmbed(clip.slug)}" allowfullscreen="true" allow="autoplay; fullscreen"></iframe>
-    <a class="clipLink" href="${clean(clip.url)}" target="_blank" rel="noopener">Ouvrir le clip sur Twitch</a>`;
+    <a class="clipLink" href="${clean(clip.url)}" target="_blank" rel="noopener">Ouvrir le clip sur Twitch</a>
+    ${clip.id ? `<button class="clipRemoveBtn" type="button">🗑️ Retirer le clip</button>` : ''}`;
+  if (clip.id) card.querySelector('.clipRemoveBtn').addEventListener('click', () => removeClip(clip.id, clip.title));
   return card;
 }
 function renderClips(){ const grid=$('clipsGrid'); if(!grid)return; grid.innerHTML=''; [...onlineClips,...defaultClips].forEach(c=>grid.appendChild(renderClipCard(c))); }
+
+async function removeClip(id, title){
+  const code = prompt(`Mot de passe TEAM RDM pour retirer « ${title} » :`);
+  if (code === null) return;
+  if (code.trim() !== PRIVATE_VOICE_CODE) return alert('Mot de passe incorrect.');
+  if (!firebaseReady || !dbTools || !dbRef || !dbTools.deleteDoc) return alert('Firebase n’est pas prêt : impossible de retirer ce clip.');
+  if (!confirm(`Voulez-vous vraiment retirer le clip « ${title} » ?`)) return;
+  try { await dbTools.deleteDoc(dbTools.doc(dbRef, 'clips', id)); alert('Clip retiré ✅'); }
+  catch (err) { console.error('Suppression du clip :', err); alert('Impossible de retirer le clip. Vérifiez les règles Firestore.'); }
+}
 
 function configOk(){ const c = window.RDM_FIREBASE_CONFIG; return c && c.apiKey && c.projectId && !String(c.apiKey).includes('REMPLACE_MOI'); }
 async function initFirebase(){

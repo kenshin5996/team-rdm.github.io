@@ -290,3 +290,5 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
   outline: none;
 }
 #livre-or { scroll-margin-top: 28px; }
+
+.clipRemoveBtn{display:block;width:100%;margin-top:10px;padding:12px;border:1px solid #ff6464;border-radius:8px;background:linear-gradient(90deg,#7a1010,#c21f35);color:#fff;font-weight:900;cursor:pointer}.clipRemoveBtn:hover{filter:brightness(1.2)}
