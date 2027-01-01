@@ -292,3 +292,59 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 #livre-or { scroll-margin-top: 28px; }
 
 .clipRemoveBtn{display:block;width:100%;margin-top:10px;padding:12px;border:1px solid #ff6464;border-radius:8px;background:linear-gradient(90deg,#7a1010,#c21f35);color:#fff;font-weight:900;cursor:pointer}.clipRemoveBtn:hover{filter:brightness(1.2)}
+
+
+/* Carnet bleu de la meute TEAM RDM */
+.rdmGuestbook{
+  position:relative; isolation:isolate; overflow:hidden;
+  max-width:1100px; margin:38px auto; padding:clamp(18px,3vw,34px);
+  border:3px solid #477fbd; border-radius:20px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(49,137,226,.25),transparent 55%),
+    linear-gradient(145deg,#071a35 0%,#0b2b55 48%,#06152c 100%);
+  box-shadow:0 18px 48px rgba(0,0,0,.45),inset 0 0 0 5px rgba(158,205,255,.08),0 0 30px rgba(0,119,255,.16);
+}
+.rdmGuestbook:before{
+  content:""; position:absolute; inset:10px; z-index:-1; pointer-events:none;
+  border:1px solid rgba(164,207,255,.28); border-radius:12px;
+}
+.rdmBookHeading{display:flex; align-items:center; justify-content:center; gap:22px; text-align:left; margin:0 auto 10px; max-width:760px}
+.rdmBookHeading img{width:clamp(88px,15vw,150px); height:auto; flex:none; filter:drop-shadow(0 8px 13px rgba(0,0,0,.5))}
+.rdmBookHeading h2{margin:2px 0 7px; color:#eaf5ff; font-size:clamp(1.45rem,3vw,2.25rem); text-shadow:0 2px 12px #008cff66}
+.rdmBookHeading span{color:#b9d8f8; font-size:.96rem}
+.rdmBookEyebrow{margin:0; color:#69bdff; font-size:.75rem; font-weight:900; letter-spacing:2px}
+.rdmGuestbook .sectionSub{max-width:760px; margin:12px auto 22px; color:#c4ddf7; text-align:center}
+.rdmGuestbook .rdmCommentForm{
+  max-width:820px; border:1px solid #4d94d6; border-radius:14px;
+  background:linear-gradient(135deg,rgba(8,38,73,.96),rgba(4,19,42,.96));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.22)
+}
+.rdmGuestbook .rdmCommentForm label{color:#9ed3ff}
+.rdmGuestbook .rdmCommentForm input,.rdmGuestbook .rdmCommentForm textarea{
+  border-color:#3979b5; background:#06152b; color:#f4f9ff
+}
+.rdmGuestbook .rdmCommentBottom button{
+  border-color:#9bd3ff; background:linear-gradient(110deg,#0879d0,#123d83 60%,#07569d);
+  box-shadow:0 0 15px rgba(0,136,255,.25)
+}
+.rdmGuestbook .rdmCommentsHeading{max-width:920px; margin:28px auto 0; padding-bottom:10px; border-bottom:1px solid rgba(117,184,241,.3)}
+.rdmGuestbook .rdmCommentsHeading h3{color:#eaf5ff}
+.rdmGuestbook .rdmCommentsList{max-width:920px; margin:16px auto 0; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+.rdmGuestbook .rdmCommentCard{
+  position:relative; min-width:0; padding:18px 18px 18px 22px;
+  border:1px solid rgba(119,185,242,.5); border-left:4px solid #299cf0; border-radius:12px;
+  background:linear-gradient(135deg,rgba(12,54,96,.96),rgba(5,25,52,.98));
+  box-shadow:0 7px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)
+}
+.rdmGuestbook .rdmCommentCard:after{
+  content:"🐺"; position:absolute; right:13px; bottom:8px; opacity:.12; font-size:28px; pointer-events:none
+}
+.rdmGuestbook .rdmCommentMeta strong{color:#9bd8ff; font-size:1.04rem}
+.rdmGuestbook .rdmCommentMeta time{color:#9bbbd8}
+.rdmGuestbook .rdmCommentCard p{color:#edf6ff; padding-right:22px}
+.rdmGuestbook .rdmCommentsEmpty{color:#c4ddf7}
+@media(max-width:650px){
+ .rdmBookHeading{gap:12px}
+ .rdmBookHeading img{width:82px}
+ .rdmGuestbook .rdmCommentsList{grid-template-columns:1fr}
+}
