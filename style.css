@@ -395,3 +395,66 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 .rdmBookNavigation button { border:1px solid #65caff; border-radius:9px; padding:11px 18px; color:#f5fbff; background:linear-gradient(110deg,#075b9c,#123a78); font-weight:800; cursor:pointer; box-shadow:0 0 14px #008dff44; }
 .rdmBookNavigation button:disabled { opacity:.38; cursor:not-allowed; box-shadow:none; }
 .rdmBookNavigation span { color:#b9dfff; font-weight:800; min-width:130px; text-align:center; }
+
+
+
+/* LIVRE DE LA MEUTE RDM — une seule vraie double-page, sans ancien panneau bleu */
+.rdmGuestbook{
+  width:min(1500px,96vw)!important;max-width:1500px!important;margin:34px auto!important;
+  padding:22px clamp(8px,2vw,28px) 18px!important;box-sizing:border-box;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.rdmGuestbook .rdmBookHeading{text-align:center;margin:0 auto 5px;max-width:1000px}
+.rdmGuestbook .rdmBookEyebrow{margin:0 0 5px;color:#75caff;font-size:.78rem;font-weight:900;letter-spacing:3px}
+.rdmGuestbook .rdmBookHeading h2{margin:0;color:#e8f5ff;font-size:clamp(1.7rem,3vw,2.7rem);text-shadow:0 0 18px #087edb}
+.rdmGuestbook .rdmBookHeading>p:last-child{margin:5px 0;color:#c5dff5}
+.rdmGuestbook>.sectionSub{margin:0 auto 14px;text-align:center;color:#c5dff5}
+.rdmGuestbook .rdmBookSpread{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;
+  width:100%;aspect-ratio:1.56/1;min-height:570px;box-sizing:border-box;
+  background:#d9bd87 url('./assets/rdm-open-book-bg.png') center/100% 100% no-repeat;
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.5));
+}
+.rdmGuestbook .rdmBookPage{position:relative;min-width:0;min-height:0;box-sizing:border-box;overflow:hidden;color:#382819}
+.rdmGuestbook .rdmBookLeftPage{padding:15.5% 10.5% 10.5% 11.5%}
+.rdmGuestbook .rdmBookRightPage{padding:15.5% 11.5% 10.5% 10.5%;display:flex;flex-direction:column}
+.rdmGuestbook .rdmCommentForm{width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#382819}
+.rdmGuestbook .rdmCommentForm h3,.rdmGuestbook .rdmBookPageHeading h3{margin:0 0 15px;color:#392718;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1rem,1.5vw,1.55rem);font-style:italic;text-align:center}
+.rdmGuestbook .rdmCommentForm label{display:block;margin:10px 0 5px;color:#4b351d;font-weight:800;font-family:Georgia,serif}
+.rdmGuestbook .rdmCommentForm input,.rdmGuestbook .rdmCommentForm textarea{
+  display:block;width:100%;box-sizing:border-box;padding:11px 13px;border:1.5px solid #98764a;border-radius:8px;
+  color:#f8f2e7;background:#241d17;box-shadow:inset 0 2px 6px #0008;font:inherit;
+}
+.rdmGuestbook .rdmCommentForm textarea{min-height:125px;resize:vertical}
+.rdmGuestbook .rdmCommentBottom{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:12px}
+.rdmGuestbook .rdmCommentBottom small,.rdmGuestbook .rdmCommentStatus{color:#5a4328;font-family:Georgia,serif;font-size:.82rem}
+.rdmGuestbook .rdmCommentBottom button{padding:11px 18px;border:1px solid #075da0;border-radius:8px;color:#fff;background:linear-gradient(110deg,#064d83,#087fc5);font-weight:900;box-shadow:0 0 12px #087fc577;cursor:pointer}
+.rdmGuestbook .rdmCommentBottom button:disabled{opacity:.6;cursor:wait}
+.rdmGuestbook .rdmCommentStatus{margin:10px 0 0;line-height:1.35}
+.rdmGuestbook .rdmBookPageHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;padding-bottom:7px;border-bottom:1px solid #9a794655}
+.rdmGuestbook .rdmBookPageHeading h3{margin:0;text-align:left}
+.rdmGuestbook .rdmBookPageHeading span{flex:none;color:#70552f;font-family:Georgia,serif;font-size:.78rem}
+.rdmGuestbook .rdmCommentsList{display:block;flex:1;min-height:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none;overflow:hidden}
+.rdmGuestbook .rdmCommentCard{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;padding:5px 2px;box-sizing:border-box;border:0;border-radius:0;background:transparent;box-shadow:none;color:#332617;overflow:hidden}
+.rdmGuestbook .rdmCommentCard[hidden]{display:none!important}
+.rdmGuestbook .rdmCommentMeta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #9a794655}
+.rdmGuestbook .rdmCommentMeta strong{color:#123f82;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.1rem,1.8vw,1.65rem);font-style:italic}
+.rdmGuestbook .rdmCommentMeta time{color:#604d32;font-size:.75rem}
+.rdmGuestbook .rdmCommentRule{display:none}
+.rdmGuestbook .rdmCommentCard p{margin:12px 0;color:#342718;font-family:Georgia,'Times New Roman',serif;font-size:clamp(.9rem,1.15vw,1.13rem);font-style:italic;font-weight:600;line-height:1.6;overflow-wrap:anywhere;white-space:normal}
+.rdmGuestbook .rdmCommentPageMark{margin-top:auto;align-self:flex-end;color:#174f8b;font-family:Georgia,serif;font-size:.72rem;font-weight:900;letter-spacing:1px}
+.rdmGuestbook .rdmCommentsEmpty{margin:auto;padding:20px 8px;color:#765c38;text-align:center;font-family:Georgia,serif;font-style:italic;line-height:1.7}
+.rdmGuestbook .rdmBookSignature{margin:10px 0 0;color:#765c38;text-align:right;font-family:Georgia,serif;font-size:.82rem;font-style:italic}
+.rdmGuestbook .rdmBookNavigation{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:12px auto 0}
+.rdmGuestbook .rdmBookNavigation[hidden]{display:none!important}
+.rdmGuestbook .rdmBookNavigation button{padding:10px 17px;border:1px solid #65caff;border-radius:9px;color:#f5fbff;background:linear-gradient(110deg,#075b9c,#123a78);font-weight:800;cursor:pointer;box-shadow:0 0 14px #008dff44}
+.rdmGuestbook .rdmBookNavigation button:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+.rdmGuestbook .rdmBookNavigation span{min-width:150px;color:#c8e8ff;font-weight:800;text-align:center}
+@media(max-width:760px){
+ .rdmGuestbook{width:100%!important;padding:18px 5px!important}
+ .rdmGuestbook .rdmBookSpread{aspect-ratio:auto;min-height:0;grid-template-columns:1fr;background-image:none;background-color:transparent;filter:none;gap:12px}
+ .rdmGuestbook .rdmBookPage{min-height:360px;padding:35px 28px 30px;background:#ead6a9 url('./assets/rdm-open-book-bg.png') center/auto 100% no-repeat;border:5px ridge #8b693b;border-radius:12px;box-shadow:0 10px 22px #0008}
+ .rdmGuestbook .rdmBookLeftPage{background-position:left center}
+ .rdmGuestbook .rdmBookRightPage{background-position:right center}
+ .rdmGuestbook .rdmCommentForm textarea{min-height:100px}
+}

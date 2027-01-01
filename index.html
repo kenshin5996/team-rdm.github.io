@@ -60,26 +60,46 @@
   </section>
 
 
-  <!-- Livre d'or TEAM RDM : commentaires publics -->
+  <!-- LIVRE OUVERT DE LA MEUTE RDM : formulaire à gauche, messages à droite -->
   <section id="livre-or" class="panel rdmGuestbook">
-    <div class="rdmBookHeading"><div><p class="rdmBookEyebrow">🐺 TEAM RDM — LA MEUTE</p><h2>Le Livre de la Meute RDM</h2><span>Chaque membre peut laisser sa trace dans notre histoire.</span></div></div>
-    <p class="sectionSub">Un mot pour la team, un souvenir de live, un encouragement ou simplement un bonjour : écrivez votre message et retrouvez-le dans les pages du livre !</p>
-    <form id="rdmCommentForm" class="rdmCommentForm">
-      <label for="rdmCommentName">Votre pseudo</label>
-      <input id="rdmCommentName" name="name" maxlength="30" autocomplete="nickname" placeholder="Votre pseudo" required>
-      <label for="rdmCommentText">Votre commentaire</label>
-      <textarea id="rdmCommentText" name="comment" maxlength="500" rows="4" placeholder="Écrivez votre message à la Meute RDM..." required></textarea>
-      <div class="rdmCommentBottom">
-        <small>500 caractères maximum. Restez respectueux ❤️</small>
-        <button type="submit" id="rdmCommentSubmit">Signer le Livre de la Meute</button>
-      </div>
-      <p id="rdmCommentStatus" class="rdmCommentStatus" role="status">Connexion au livre d’or…</p>
-    </form>
-    <div class="rdmCommentsHeading"><h3>Les messages de la communauté</h3><span id="rdmCommentCount">0 message</span></div>
-    <div id="rdmCommentsList" class="rdmCommentsList"><p class="rdmCommentsEmpty">Chargement des commentaires…</p></div>
+    <header class="rdmBookHeading">
+      <p class="rdmBookEyebrow">🐺 TEAM RDM — LA MEUTE</p>
+      <h2>Le Livre de la Meute RDM</h2>
+      <p>Chaque commentaire devient une nouvelle page de notre histoire.</p>
+    </header>
+    <p class="sectionSub">Laissez un souvenir, un encouragement ou un petit mot à toute la meute.</p>
+
+    <div class="rdmBookSpread" aria-label="Livre ouvert de la Meute RDM">
+      <section class="rdmBookPage rdmBookLeftPage" aria-label="Écrire dans le livre">
+        <form id="rdmCommentForm" class="rdmCommentForm">
+          <h3>✒️ Laisser un mot à la meute</h3>
+          <label for="rdmCommentName">Votre pseudo</label>
+          <input id="rdmCommentName" name="name" maxlength="30" autocomplete="nickname" placeholder="Votre pseudo" required>
+          <label for="rdmCommentText">Votre commentaire</label>
+          <textarea id="rdmCommentText" name="comment" maxlength="500" rows="5" placeholder="Écrivez votre message à la Meute RDM…" required></textarea>
+          <div class="rdmCommentBottom">
+            <small>500 caractères maximum. Restez respectueux ❤️</small>
+            <button type="submit" id="rdmCommentSubmit">🐾 Signer le livre</button>
+          </div>
+          <p id="rdmCommentStatus" class="rdmCommentStatus" role="status">Connexion au livre d’or…</p>
+        </form>
+      </section>
+
+      <section class="rdmBookPage rdmBookRightPage" aria-label="Messages de la communauté">
+        <div class="rdmBookPageHeading">
+          <h3>💬 Les mots de la meute</h3>
+          <span id="rdmCommentCount">0 message</span>
+        </div>
+        <div id="rdmCommentsList" class="rdmCommentsList">
+          <p class="rdmCommentsEmpty">🐺 Le livre attend son premier message…</p>
+        </div>
+        <p class="rdmBookSignature">La prochaine histoire de la meute sera écrite ici…</p>
+      </section>
+    </div>
+
     <nav id="rdmBookNavigation" class="rdmBookNavigation" aria-label="Navigation du livre" hidden>
       <button type="button" id="rdmBookPrev" disabled>← Page précédente</button>
-      <span id="rdmBookPageLabel">Page 1 sur 1</span>
+      <span id="rdmBookPageLabel">Double-page 1 sur 1</span>
       <button type="button" id="rdmBookNext" disabled>Page suivante →</button>
     </nav>
   </section>

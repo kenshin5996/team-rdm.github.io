@@ -33,8 +33,8 @@ function updateRdmBookNavigation() {
   prev.disabled = rdmBookSpreadIndex <= 0;
   next.disabled = rdmBookSpreadIndex >= rdmBookSpreadCount - 1;
   label.textContent = `Double-page ${rdmBookSpreadIndex + 1} sur ${rdmBookSpreadCount}`;
-  document.querySelectorAll('#rdmCommentsList .rdmBookSpread').forEach((spread, index) => {
-    spread.hidden = index !== rdmBookSpreadIndex;
+  document.querySelectorAll('#rdmCommentsList .rdmCommentCard').forEach((card, index) => {
+    card.hidden = index !== rdmBookSpreadIndex;
   });
 }
 function setupRdmBookNavigation() {
@@ -52,26 +52,24 @@ function renderRdmComments(items) {
   const list = $('rdmCommentsList'), count = $('rdmCommentCount');
   if (!list || !count) return;
   count.textContent = `${items.length} message${items.length > 1 ? 's' : ''}`;
-  const pages = items.map((item, index) => {
+  if (!items.length) {
+    list.innerHTML = '<p class="rdmCommentsEmpty">🐺 Le livre attend son premier message…<br>À vous d’écrire la première histoire !</p>';
+    rdmBookSpreadCount = 1;
+    rdmBookSpreadIndex = 0;
+    updateRdmBookNavigation();
+    return;
+  }
+  list.innerHTML = items.map((item, index) => {
     const date = item.createdAt?.toDate ? item.createdAt.toDate() : null;
     const dateText = date ? date.toLocaleString('fr-FR', {dateStyle:'short',timeStyle:'short'}) : 'À l’instant';
-    return `<article class="rdmCommentCard">
+    return `<article class="rdmCommentCard" ${index ? 'hidden' : ''}>
       <div class="rdmCommentMeta"><strong>${escapeCommentText(item.name)}</strong><time>${dateText}</time></div>
       <div class="rdmCommentRule" aria-hidden="true"></div>
       <p>${escapeCommentText(item.message).replace(/\n/g,'<br>')}</p>
       <span class="rdmCommentPageMark">🐾 TEAM RDM · ${index + 1}</span>
     </article>`;
-  });
-  const spreads = [];
-  if (!pages.length) {
-    spreads.push(`<div class="rdmBookSpread rdmBookEmptySpread"><div class="rdmBookPage"><p class="rdmCommentsEmpty">🐺 Le livre est encore vierge.<br>Écrivez le premier message de la meute !</p></div><div class="rdmBookPage"><p class="rdmCommentsEmpty">Cette page attend votre histoire…</p></div></div>`);
-  } else {
-    for (let i = 0; i < pages.length; i += 2) {
-      spreads.push(`<div class="rdmBookSpread"><div class="rdmBookPage">${pages[i]}</div><div class="rdmBookPage">${pages[i + 1] || '<p class="rdmCommentsEmpty">La prochaine histoire de la meute sera écrite ici…</p>'}</div></div>`);
-    }
-  }
-  list.innerHTML = spreads.join('');
-  rdmBookSpreadCount = spreads.length;
+  }).join('');
+  rdmBookSpreadCount = items.length;
   rdmBookSpreadIndex = 0;
   setupRdmBookNavigation();
   updateRdmBookNavigation();
