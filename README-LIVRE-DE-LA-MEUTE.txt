@@ -1,30 +1,35 @@
-ANTI-DOUBLE MESSAGE — LIVRE DE LA MEUTE RDM
+PROTECTION ANTI-DOUBLE SIGNATURE — TEAM RDM
 
-Le formulaire autorise désormais une seule signature par identité Firebase anonyme.
-Le verrouillage est appliqué côté Firestore : chaque utilisateur écrit dans
-comments/{uid}, et les règles interdisent la création d'un deuxième document
-pour ce même UID ainsi que toute modification/suppression de la signature.
+Cette version ajoute un identifiant d'appareil aléatoire de première partie,
+conservé dans localStorage et dans un cookie du site. Il ne s'agit pas d'une
+empreinte matérielle : le site ne collecte pas de caractéristiques cachées
+du téléphone ou de l'ordinateur.
 
-ÉTAPES OBLIGATOIRES DANS FIREBASE
-1. Ouvrir Firebase Console : https://console.firebase.google.com/
-2. Sélectionner le projet team-rdm-site.
-3. Aller dans Authentication → Sign-in method.
-4. Activer « Anonymous » (Anonyme), puis enregistrer.
-5. Aller dans Firestore Database → Rules.
-6. Remplacer les règles de la collection comments par le contenu de
-   firestore-rules.txt (conserver les autres règles du fichier si elles ont
-   été modifiées depuis cette archive), puis publier.
-7. Publier les fichiers du site à la racine du dépôt GitHub Pages.
-8. Tester en navigation normale, puis recharger la page.
+FONCTIONNEMENT
+- Firebase Authentication crée/conserve une identité anonyme.
+- Le navigateur reçoit un identifiant aléatoire persistant.
+- Firestore crée un verrou permanent dans deviceLocks/{identifiant}.
+- Les règles Firestore interdisent à un autre compte de revendiquer ce verrou.
+- La création du commentaire exige que le verrou appartienne au compte connecté.
+- Les documents de verrouillage et les commentaires ne peuvent pas être modifiés
+  ou supprimés par le client.
 
-À SAVOIR
-- Le blocage s'applique aux nouvelles signatures après installation.
-- Les anciens commentaires n'ont pas d'identifiant d'auteur Firebase associé :
-  ils restent visibles, mais ne peuvent pas être rétroactivement rattachés à
-  une identité pour bloquer leur auteur.
-- L'identité anonyme est conservée dans le stockage du navigateur. Si une
-  personne efface les données du navigateur ou utilise un autre navigateur/
-  appareil, Firebase peut créer une nouvelle identité. Pour une identification
-  durable entre appareils, il faudrait un compte utilisateur vérifié.
-- Ne publiez pas les règles Firestore sans activer d'abord l'authentification
-  anonyme, sinon les nouveaux envois seront refusés.
+CONFIGURATION OBLIGATOIRE
+1. Ouvrir https://console.firebase.google.com/ et sélectionner team-rdm-site.
+2. Authentication → Sign-in method → activer Anonymous (Anonyme).
+3. Firestore Database → Rules.
+4. Remplacer les règles par le contenu de firestore-rules.txt puis cliquer Publier.
+5. Publier les fichiers du projet sur GitHub Pages.
+
+LIMITES IMPORTANTES
+- L'identifiant permet de reconnaître le même navigateur/appareil tant que ses
+  données du site (cookie/localStorage) sont conservées.
+- Si la personne efface les données du site, utilise un autre navigateur, un
+  profil privé ou un autre appareil, un nouvel identifiant peut être créé.
+- Il n'est pas possible de garantir une reconnaissance physique fiable d'un
+  appareil depuis un simple site web sans authentification durable ou service
+  spécialisé. Cette version n'utilise pas de fingerprinting intrusif.
+- Les anciens commentaires publiés avant l'installation ne sont pas reliés à
+  un verrou d'appareil.
+- Après publication, faites un test avec un appareil/navigateur n'ayant jamais
+  signé. Un compte déjà verrouillé sera bloqué même si la page est rechargée.

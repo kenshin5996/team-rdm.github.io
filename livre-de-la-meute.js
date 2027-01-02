@@ -12,6 +12,7 @@
   let items = [];
   let pageIndex = 0;
   let submissionLocked = true;
+  let deviceId = null;
   const messagesPerPage = 3;
 
   function safeText(value) {
@@ -34,6 +35,31 @@
     }
     if (status && message) status.textContent = message;
   }
+
+  // Identifiant aléatoire de première partie, conservé dans le navigateur.
+  // Pas d'empreinte cachée : aucune collecte de caractéristiques matérielles.
+  function getOrCreateDeviceId() {
+    const cookieName = 'rdm_guestbook_device';
+    const cookieMatch = document.cookie.match(new RegExp('(?:^|; )' + cookieName + '=([^;]*)'));
+    let id = null;
+    try { id = localStorage.getItem(cookieName); } catch (_) {}
+    if (!id && cookieMatch) {
+      try { id = decodeURIComponent(cookieMatch[1]); } catch (_) {}
+    }
+    if (!id || !/^[a-f0-9]{32}$/.test(id)) {
+      const bytes = new Uint8Array(16);
+      if (window.crypto?.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+        id = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+      } else {
+        id = Array.from({length: 32}, () => Math.floor(Math.random() * 16).toString(16)).join('');
+      }
+    }
+    try { localStorage.setItem(cookieName, id); } catch (_) {}
+    document.cookie = `${cookieName}=${encodeURIComponent(id)}; Max-Age=315360000; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+    return id;
+  }
+
   function totalPages() {
     return Math.max(1, Math.ceil(items.length / messagesPerPage));
   }
@@ -110,37 +136,62 @@
           return tb - ta;
         });
         render();
-        if (status && !submissionLocked) status.textContent = 'Livre d’or connecté : les messages sont à jour.';
       }, error => {
         console.error('Lecture des messages Firebase :', error);
         if (status) status.textContent = 'Lecture impossible : vérifiez les règles Firestore de la collection comments.';
       });
 
-      // Une identité anonyme Firebase persistante est créée pour ce navigateur.
-      // Le document comments/{uid} et les règles Firestore empêchent une seconde signature.
       let credential = auth.currentUser;
       if (!credential) {
         const result = await authModule.signInAnonymously(auth);
         credential = result.user;
       }
       authUser = credential;
+      deviceId = getOrCreateDeviceId();
+
+      // Le verrou d'appareil est un document permanent et non modifiable.
+      // Un autre compte Firebase sur ce navigateur ne peut pas le revendiquer.
+      const deviceLockRef = fs.doc(db, 'deviceLocks', deviceId);
+      const deviceLock = await fs.getDoc(deviceLockRef);
+      if (deviceLock.exists()) {
+        const ownerUid = deviceLock.data().ownerUid;
+        if (ownerUid !== authUser.uid) {
+          setFormLocked(true, '🐺 Cet appareil a déjà été utilisé pour signer le Livre de la Meute. Une seule signature par appareil est autorisée.');
+          return;
+        }
+      } else {
+        try {
+          await fs.setDoc(deviceLockRef, {
+            ownerUid: authUser.uid,
+            createdAt: fs.serverTimestamp()
+          });
+        } catch (error) {
+          // Un verrou créé entre-temps signifie qu'un autre compte a déjà signé depuis cet appareil.
+          if (error?.code === 'permission-denied' || error?.code === 'already-exists') {
+            setFormLocked(true, '🐺 Cet appareil a déjà été utilisé pour signer le Livre de la Meute. Une seule signature par appareil est autorisée.');
+            return;
+          }
+          throw error;
+        }
+      }
+
       const ownCommentRef = fs.doc(db, 'comments', authUser.uid);
       const existing = await fs.getDoc(ownCommentRef);
       if (existing.exists()) {
         setFormLocked(true, '🐺 Vous avez déjà signé le Livre de la Meute. Merci pour votre message !');
       } else {
-        setFormLocked(false, 'Livre d’or connecté : vous pouvez signer une seule fois.');
+        setFormLocked(false, 'Livre d’or connecté : une seule signature est autorisée par appareil et par compte.');
       }
     } catch (error) {
       console.error('Connexion Firebase du Livre de la Meute :', error);
-      setFormLocked(true, 'Connexion impossible. Vérifiez Firebase et activez la connexion anonyme (Authentication → Sign-in method).');
+      setFormLocked(true, 'Connexion impossible. Vérifiez Firebase, les règles Firestore et activez la connexion anonyme.');
     }
   }
 
   form?.addEventListener('submit', async event => {
     event.preventDefault();
     if (submissionLocked) {
-      if (status) status.textContent = '🐺 Vous avez déjà signé le Livre de la Meute. Une seule signature est autorisée.';
+      if (status) status.textContent = '🐺 Cet appareil ou ce compte a déjà signé le Livre de la Meute.';
       return;
     }
     const name = ($('rdmCommentName')?.value || '').trim().replace(/\s+/g, ' ');
@@ -149,25 +200,26 @@
       if (status) status.textContent = 'Ajoutez un pseudo (2 caractères minimum) et un message.';
       return;
     }
-    if (!dbTools || !dbRef || !authUser) {
+    if (!dbTools || !dbRef || !authUser || !deviceId) {
       if (status) status.textContent = 'Le livre n’est pas connecté. Rechargez la page dans quelques instants.';
       return;
     }
     const button = $('rdmCommentSubmit');
     if (button) { button.disabled = true; button.textContent = 'Envoi…'; }
     try {
-      // ID déterministe : une seule création possible par identité Firebase.
-      // Les règles interdisent toute modification du document après sa création.
       const ownCommentRef = dbTools.doc(dbRef, 'comments', authUser.uid);
       await dbTools.setDoc(ownCommentRef, {
-        name, message, createdAt: dbTools.serverTimestamp()
+        name,
+        message,
+        deviceId,
+        createdAt: dbTools.serverTimestamp()
       });
-      setFormLocked(true, '🐺 Votre message a bien été envoyé ! Vous avez signé le livre : aucun deuxième message ne pourra être publié depuis ce compte.');
+      setFormLocked(true, '🐺 Votre message a bien été envoyé ! Cet appareil ne pourra plus signer une deuxième fois.');
       form.reset();
     } catch (error) {
       console.error('Envoi du message Firebase :', error);
       if (error?.code === 'permission-denied') {
-        setFormLocked(true, '🐺 Vous avez déjà signé le Livre de la Meute. Une seule signature est autorisée.');
+        setFormLocked(true, '🐺 Cet appareil ou ce compte a déjà signé le Livre de la Meute.');
       } else {
         setFormLocked(false, 'Envoi impossible : vérifiez les règles Firestore et la connexion Firebase.');
       }
