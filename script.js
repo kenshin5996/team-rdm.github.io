@@ -74,40 +74,8 @@ function renderRdmComments(items) {
   setupRdmBookNavigation();
   updateRdmBookNavigation();
 }
-function startRdmComments() {
-  if (!firebaseReady || !dbTools || !dbRef || commentsUnsubscribe) return;
-  const status = $('rdmCommentStatus');
-  if (status) status.textContent = 'Livre d’or connecté : vous pouvez publier votre message.';
-  const q = dbTools.query(dbTools.collection(dbRef,'comments'), dbTools.orderBy('createdAt','desc'), dbTools.limit(100));
-  commentsUnsubscribe = dbTools.onSnapshot(q, snap => renderRdmComments(snap.docs.map(doc => ({id:doc.id,...doc.data()}))), err => {
-    console.error('Commentaires:',err);
-    if (status) status.textContent = 'Impossible de charger les commentaires. Vérifiez les règles Firestore.';
-  });
-}
-function setupRdmCommentForm() {
-  const form = $('rdmCommentForm');
-  if (!form || form.dataset.ready) return;
-  form.dataset.ready = '1';
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    const name = ($('rdmCommentName').value || '').trim().replace(/\s+/g,' ');
-    const message = ($('rdmCommentText').value || '').trim();
-    const status = $('rdmCommentStatus'), button = $('rdmCommentSubmit');
-    if (name.length < 2 || message.length < 3) { status.textContent = 'Ajoutez un pseudo (2 caractères minimum) et un message.'; return; }
-    if (!firebaseReady || !dbTools || !dbRef) { status.textContent = 'Le service de commentaires n’est pas encore connecté. Réessayez dans un instant.'; return; }
-    const lastSent = Number(localStorage.getItem('rdm_comment_last_sent') || 0);
-    if (Date.now() - lastSent < 30000) { status.textContent = 'Merci de patienter 30 secondes entre deux commentaires.'; return; }
-    button.disabled = true; button.textContent = 'Envoi…';
-    try {
-      await dbTools.addDoc(dbTools.collection(dbRef,'comments'), {name,message,createdAt:dbTools.serverTimestamp()});
-      localStorage.setItem('rdm_comment_last_sent',String(Date.now()));
-      form.reset(); status.textContent = 'Votre commentaire a bien été envoyé. Merci pour votre message !';
-    } catch (err) {
-      console.error('Envoi commentaire:',err);
-      status.textContent = 'Envoi impossible. Vérifiez les règles Firestore de la collection comments.';
-    } finally { button.disabled = false; button.textContent = 'Envoyer mon commentaire'; }
-  });
-}
+function startRdmComments(){ /* Le Livre est géré uniquement par livre-de-la-meute.js pour éviter les doubles écouteurs. */ }
+function setupRdmCommentForm(){ /* Le formulaire est géré uniquement par livre-de-la-meute.js. */ }
 
 const sessionId = localStorage.getItem('rdm_session_id') || (Date.now() + '_' + Math.random().toString(36).slice(2));
 localStorage.setItem('rdm_session_id', sessionId);
@@ -301,7 +269,7 @@ async function initFirebase(){
   try{
     const appModule = await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js');
     const fs = await import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js');
-    const app = appModule.initializeApp(window.RDM_FIREBASE_CONFIG); const db = fs.getFirestore(app);
+    const app = appModule.getApps().length ? appModule.getApp() : appModule.initializeApp(window.RDM_FIREBASE_CONFIG); const db = fs.getFirestore(app);
     dbTools = fs; dbRef = db; firebaseReady = true; startRdmComments();
     $('firebaseStatus').textContent='Connecté ✅'; $('statsStatus').textContent='Connecté ✅';
     fs.onSnapshot(fs.query(fs.collection(db,'clips'), fs.orderBy('createdAt','desc')), snap => {

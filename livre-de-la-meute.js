@@ -184,7 +184,14 @@
       }
     } catch (error) {
       console.error('Connexion Firebase du Livre de la Meute :', error);
-      setFormLocked(true, 'Connexion impossible. Vérifiez Firebase, les règles Firestore et activez la connexion anonyme.');
+      const code = error?.code || 'erreur-inconnue';
+      let hint = 'Vérifiez la configuration Firebase et les règles Firestore.';
+      if (code.includes('operation-not-allowed')) hint = 'Activez Authentication → Sign-in method → Anonymous dans Firebase.';
+      else if (code.includes('unauthorized-domain')) hint = 'Ajoutez le domaine de votre site dans Authentication → Settings → Authorized domains.';
+      else if (code.includes('permission-denied')) hint = 'Les règles Firestore refusent l’accès : publiez le fichier firestore-rules.txt.';
+      else if (code.includes('app/duplicate-app')) hint = 'Un autre script Firebase initialise encore l’application en double : republiez tous les fichiers corrigés.';
+      else if (code.includes('network-request-failed')) hint = 'La connexion réseau à Firebase a échoué : vérifiez le réseau et les extensions de blocage.';
+      setFormLocked(true, `Connexion Firebase impossible (${code}). ${hint}`);
     }
   }
 
