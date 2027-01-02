@@ -1,16 +1,30 @@
-LIVRE DE LA MEUTE RDM
+ANTI-DOUBLE MESSAGE — LIVRE DE LA MEUTE RDM
 
-Le Livre de la Meute possède maintenant sa propre page : livre-de-la-meute.html.
-Le lien du menu et le bouton de message de la page d'accueil ouvrent cette page dédiée.
-Cela libère la page d'accueil pour le grand livre / les autres contenus.
+Le formulaire autorise désormais une seule signature par identité Firebase anonyme.
+Le verrouillage est appliqué côté Firestore : chaque utilisateur écrit dans
+comments/{uid}, et les règles interdisent la création d'un deuxième document
+pour ce même UID ainsi que toute modification/suppression de la signature.
 
-Les visiteurs peuvent saisir leur pseudo et publier un souvenir, un encouragement,
-des vœux de bonne année ou un poème (500 caractères maximum).
-Les messages sont enregistrés dans Firebase Firestore, collection comments,
-puis affichés automatiquement dans le livre avec la navigation entre doubles-pages.
+ÉTAPES OBLIGATOIRES DANS FIREBASE
+1. Ouvrir Firebase Console : https://console.firebase.google.com/
+2. Sélectionner le projet team-rdm-site.
+3. Aller dans Authentication → Sign-in method.
+4. Activer « Anonymous » (Anonyme), puis enregistrer.
+5. Aller dans Firestore Database → Rules.
+6. Remplacer les règles de la collection comments par le contenu de
+   firestore-rules.txt (conserver les autres règles du fichier si elles ont
+   été modifiées depuis cette archive), puis publier.
+7. Publier les fichiers du site à la racine du dépôt GitHub Pages.
+8. Tester en navigation normale, puis recharger la page.
 
-PUBLICATION
-1. Envoyez tous les fichiers modifiés à la racine du dépôt GitHub Pages.
-2. Conservez firebase-config.js et les règles Firestore existantes.
-3. Vérifiez que livre-de-la-meute.html est publié à la racine.
-4. Faites Ctrl+Shift+R pour vider le cache.
+À SAVOIR
+- Le blocage s'applique aux nouvelles signatures après installation.
+- Les anciens commentaires n'ont pas d'identifiant d'auteur Firebase associé :
+  ils restent visibles, mais ne peuvent pas être rétroactivement rattachés à
+  une identité pour bloquer leur auteur.
+- L'identité anonyme est conservée dans le stockage du navigateur. Si une
+  personne efface les données du navigateur ou utilise un autre navigateur/
+  appareil, Firebase peut créer une nouvelle identité. Pour une identification
+  durable entre appareils, il faudrait un compte utilisateur vérifié.
+- Ne publiez pas les règles Firestore sans activer d'abord l'authentification
+  anonyme, sinon les nouveaux envois seront refusés.

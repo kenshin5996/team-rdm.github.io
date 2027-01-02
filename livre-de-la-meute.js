@@ -7,9 +7,11 @@
   const nav = $('rdmBookNavigation');
   let dbTools = null;
   let dbRef = null;
+  let authUser = null;
   let unsubscribe = null;
   let items = [];
   let pageIndex = 0;
+  let submissionLocked = true;
   const messagesPerPage = 3;
 
   function safeText(value) {
@@ -22,6 +24,15 @@
     if (value instanceof Date) return value;
     if (typeof value === 'number') return new Date(value);
     return null;
+  }
+  function setFormLocked(locked, message) {
+    submissionLocked = locked;
+    const button = $('rdmCommentSubmit');
+    if (button) {
+      button.disabled = locked;
+      button.textContent = locked ? '🐾 Déjà signé' : '🐾 Signer le livre';
+    }
+    if (status && message) status.textContent = message;
   }
   function totalPages() {
     return Math.max(1, Math.ceil(items.length / messagesPerPage));
@@ -64,8 +75,8 @@
     }).join('');
     updateNavigation();
   }
-  $('rdmBookPrev')?.addEventListener('click', () => { pageIndex = Math.max(0, pageIndex - 1); updateNavigation(); });
-  $('rdmBookNext')?.addEventListener('click', () => { pageIndex = Math.min(totalPages() - 1, pageIndex + 1); updateNavigation(); });
+  $('rdmBookPrev')?.addEventListener('click', () => { pageIndex = Math.max(0, pageIndex - 1); render(); });
+  $('rdmBookNext')?.addEventListener('click', () => { pageIndex = Math.min(totalPages() - 1, pageIndex + 1); render(); });
 
   const menuButton = $('menuBtn');
   const menuLinks = $('navLinks');
@@ -77,16 +88,19 @@
       if (!window.RDM_FIREBASE_CONFIG?.apiKey || !window.RDM_FIREBASE_CONFIG?.projectId) {
         throw new Error('Configuration Firebase absente : vérifiez firebase-config.js.');
       }
-      const [appModule, fs] = await Promise.all([
+      const [appModule, fs, authModule] = await Promise.all([
         import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),
-        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js')
+        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js')
       ]);
       const app = appModule.getApps().length
         ? appModule.getApp()
         : appModule.initializeApp(window.RDM_FIREBASE_CONFIG);
       const db = fs.getFirestore(app);
+      const auth = authModule.getAuth(app);
       dbTools = fs;
       dbRef = db;
+
       const commentsRef = fs.collection(db, 'comments');
       unsubscribe = fs.onSnapshot(commentsRef, snapshot => {
         items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
@@ -96,48 +110,67 @@
           return tb - ta;
         });
         render();
-        if (status) status.textContent = 'Livre d’or connecté : les messages sont à jour.';
+        if (status && !submissionLocked) status.textContent = 'Livre d’or connecté : les messages sont à jour.';
       }, error => {
         console.error('Lecture des messages Firebase :', error);
         if (status) status.textContent = 'Lecture impossible : vérifiez les règles Firestore de la collection comments.';
       });
+
+      // Une identité anonyme Firebase persistante est créée pour ce navigateur.
+      // Le document comments/{uid} et les règles Firestore empêchent une seconde signature.
+      let credential = auth.currentUser;
+      if (!credential) {
+        const result = await authModule.signInAnonymously(auth);
+        credential = result.user;
+      }
+      authUser = credential;
+      const ownCommentRef = fs.doc(db, 'comments', authUser.uid);
+      const existing = await fs.getDoc(ownCommentRef);
+      if (existing.exists()) {
+        setFormLocked(true, '🐺 Vous avez déjà signé le Livre de la Meute. Merci pour votre message !');
+      } else {
+        setFormLocked(false, 'Livre d’or connecté : vous pouvez signer une seule fois.');
+      }
     } catch (error) {
       console.error('Connexion Firebase du Livre de la Meute :', error);
-      if (status) status.textContent = 'Connexion Firebase impossible. Vérifiez firebase-config.js et le chargement du site en HTTPS.';
+      setFormLocked(true, 'Connexion impossible. Vérifiez Firebase et activez la connexion anonyme (Authentication → Sign-in method).');
     }
   }
 
   form?.addEventListener('submit', async event => {
     event.preventDefault();
+    if (submissionLocked) {
+      if (status) status.textContent = '🐺 Vous avez déjà signé le Livre de la Meute. Une seule signature est autorisée.';
+      return;
+    }
     const name = ($('rdmCommentName')?.value || '').trim().replace(/\s+/g, ' ');
     const message = ($('rdmCommentText')?.value || '').trim();
-    const button = $('rdmCommentSubmit');
     if (name.length < 2 || message.length < 3) {
       if (status) status.textContent = 'Ajoutez un pseudo (2 caractères minimum) et un message.';
       return;
     }
-    if (!dbTools) {
+    if (!dbTools || !dbRef || !authUser) {
       if (status) status.textContent = 'Le livre n’est pas connecté. Rechargez la page dans quelques instants.';
       return;
     }
-    const lastSent = Number(localStorage.getItem('rdm_comment_last_sent') || 0);
-    if (Date.now() - lastSent < 30000) {
-      if (status) status.textContent = 'Merci de patienter 30 secondes entre deux commentaires.';
-      return;
-    }
+    const button = $('rdmCommentSubmit');
     if (button) { button.disabled = true; button.textContent = 'Envoi…'; }
     try {
-      await dbTools.addDoc(dbTools.collection(dbRef, 'comments'), {
+      // ID déterministe : une seule création possible par identité Firebase.
+      // Les règles interdisent toute modification du document après sa création.
+      const ownCommentRef = dbTools.doc(dbRef, 'comments', authUser.uid);
+      await dbTools.setDoc(ownCommentRef, {
         name, message, createdAt: dbTools.serverTimestamp()
       });
-      localStorage.setItem('rdm_comment_last_sent', String(Date.now()));
+      setFormLocked(true, '🐺 Votre message a bien été envoyé ! Vous avez signé le livre : aucun deuxième message ne pourra être publié depuis ce compte.');
       form.reset();
-      if (status) status.textContent = 'Votre message a bien été envoyé. Merci pour ce mot à la meute !';
     } catch (error) {
       console.error('Envoi du message Firebase :', error);
-      if (status) status.textContent = 'Envoi impossible : vérifiez les règles Firestore de la collection comments.';
-    } finally {
-      if (button) { button.disabled = false; button.textContent = '🐾 Signer le livre'; }
+      if (error?.code === 'permission-denied') {
+        setFormLocked(true, '🐺 Vous avez déjà signé le Livre de la Meute. Une seule signature est autorisée.');
+      } else {
+        setFormLocked(false, 'Envoi impossible : vérifiez les règles Firestore et la connexion Firebase.');
+      }
     }
   });
 
